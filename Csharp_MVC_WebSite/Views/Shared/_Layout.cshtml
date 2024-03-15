@@ -64,5 +64,16 @@
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
+
+    @if (Session["enter"] != null && (bool)Session["enter"])
+    {
+
+
+<script>
+            alert("first time enter");
+            @{Session["enter"] = false;}
+        </script>
+    
+    }
 </body>
 </html>

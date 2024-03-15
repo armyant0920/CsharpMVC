@@ -39,6 +39,18 @@ namespace Csharp_MVC_WebSite.Controllers
             return View(list);
         }
 
+        [HttpPost]
+
+        public async Task<ActionResult> GetAllMembers() {
+
+            List<MemberBean> list = await _service.getMemberList();
+
+            if (list == null || list.Count <= 0) { 
+                return HttpNotFound();
+            }
+            return Json(list);
+        }
+
         [AllowAnonymous]
         public ActionResult Login() { 
             return View();

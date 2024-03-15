@@ -17,5 +17,12 @@ namespace Csharp_MVC_WebSite
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
+
+        protected void Session_Start(object sender, EventArgs e) {
+            if (Session["enter"] == null) {
+                Session["enter"] = true;
+            }
+            
+        }
     }
 }
