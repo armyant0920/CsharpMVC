@@ -6,6 +6,7 @@ using System.Configuration;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 
@@ -26,6 +27,32 @@ namespace Csharp_MVC_WebSite.Service
 
         }
 
+        public MemberBean LoginValid(string account,string pwd) {
+
+            
+            Dictionary<string, string> dict = new Dictionary<string, string>();
+            dict.Add("account", account);
+            string sql = "select account,password,email,birth,gender,name from memberbean where account = @account";
+            DataTable dt = _dbHelper.getDataTable(sql, dict);
+            if (dt == null || dt.Rows.Count <= 0) {
+                throw new Exception("account not exist");
+            }
+
+            DataRow row = dt.Rows[0];
+            string innerpwd = row["password"].ToString();
+
+            if (!EncryptMD5(pwd).Equals(innerpwd))
+            {
+                throw new Exception("passwordd invalid");
+
+            }
+
+            MemberBean member = new MemberBean();
+            member.SetValueFromDataRow(member, row);
+
+            return member;
+        }
+
         public async Task<List<MemberBean>> getMemberList() {
             string sql = "select * from memberbean";
             DataTable dt = await _dbHelper.getDataTableAsync(sql);
@@ -39,6 +66,28 @@ namespace Csharp_MVC_WebSite.Service
              //return await _dbHelper.getDataTableAsync(sql);
                 
         
-        } 
+        }
+
+
+        public static string EncryptMD5(string input)
+        {
+
+            using (var cryptoMD5 = System.Security.Cryptography.MD5.Create())
+            {
+                var bytes = Encoding.UTF8.GetBytes(input);
+                //取得雜湊值位元組陣列
+                var hash = cryptoMD5.ComputeHash(bytes);
+
+                //取得 MD5
+                var md5 = BitConverter.ToString(hash)
+                  .Replace("-", String.Empty)
+                  .ToLower();
+
+                return md5;
+            }
+        }
+
+
+
     }
 }

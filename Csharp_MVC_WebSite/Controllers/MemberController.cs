@@ -48,15 +48,33 @@ namespace Csharp_MVC_WebSite.Controllers
         [AllowAnonymous]
         public ActionResult Login(string memberid,string pwd) {
 
-            Random rnd = new Random();
-            if (rnd.Next(10) <= 5){
-                ViewBag.Error = "隨機失敗機率";
+            bool isValid;
+
+            try {
+                MemberBean member = _service.LoginValid(memberid,pwd);
+                FormsAuthentication.RedirectFromLoginPage(member.name,true);
+                return RedirectToAction("Index", "Home");
+                //isValid = _service.LoginValid(memberid, pwd);
+            }
+            catch(Exception ex) {
+                isValid = false;
+                ViewBag.ErrorMessage = ex.Message;
+
                 return View();
             }
 
+            //Random rnd = new Random();
+            //if (rnd.Next(10) <= 5){
+            //    ViewBag.Error = "隨機失敗機率";
+            //    return View();
+            //}
+
+            //if (isValid) {
+            //    FormsAuthentication.RedirectFromLoginPage(, true);
+            //}
+
             //Session["User"] = "Test";
-            FormsAuthentication.RedirectFromLoginPage(memberid,true);
-            return RedirectToAction("Index","Home");
+            
         }
 
         public ActionResult LogOut() { 

@@ -36,6 +36,7 @@
                         if (User.Identity.IsAuthenticated)//user != null
                         {
                             @*<h1>@user LOGUT</h1>*@
+                            <h1>@User.Identity.Name</h1>
                             @Html.ActionLink("登出", "LogOut", "Member")
                         }
                         else
