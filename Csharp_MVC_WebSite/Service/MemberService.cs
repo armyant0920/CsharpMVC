@@ -48,7 +48,7 @@ namespace Csharp_MVC_WebSite.Service
             }
 
             MemberBean member = new MemberBean();
-            member.SetValueFromDataRow(member, row);
+            member.SetValueFromDataRow( row);
 
             return member;
         }
@@ -59,7 +59,7 @@ namespace Csharp_MVC_WebSite.Service
             List<MemberBean> list = new List<MemberBean>();
             foreach(DataRow dr in dt.Rows) { 
                 var member = new MemberBean();
-                member.SetValueFromDataRow(member,dr);
+                member.SetValueFromDataRow(dr);
                 list.Add(member);
             }
             return list;
