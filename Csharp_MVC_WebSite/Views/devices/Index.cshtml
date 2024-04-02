@@ -18,10 +18,10 @@
     <table class="table">
         <tr>
             <th>
-            @Html.DisplayNameFor(model => model.deviceid)
+                @Html.DisplayNameFor(model => model.deviceid)
             </th>
             <th>
-            @Html.DisplayNameFor(model => model.macid)
+                @Html.DisplayNameFor(model => model.macid)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.wifiip)
@@ -40,6 +40,15 @@
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.interval)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ownerid)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.signin)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.lastupdate)
             </th>
             <th></th>
         </tr>
@@ -70,6 +79,19 @@
             <td>
                 @Html.DisplayFor(modelItem => item.interval)
             </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.ownerid)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.signin)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.lastupdate)
+            </td>
+
             <td>
                 @Html.ActionLink("Edit", "Edit", new { deviceid = item.deviceid, macid = item.macid/* id=item.PrimaryKey */ }) |
                 @Html.ActionLink("Details", "Details", new { deviceid = item.deviceid, macid = item.macid/* id=item.PrimaryKey */ }) |

@@ -19,7 +19,7 @@ namespace Csharp_MVC_WebSite
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
-            DeviceService.StartCheck();
+            //DeviceService.StartCheck();
         }
 
         protected void Session_Start(object sender, EventArgs e) {

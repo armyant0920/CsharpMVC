@@ -17,6 +17,9 @@
           <Property Name="start_time" Type="datetime" />
           <Property Name="end_time" Type="datetime" />
           <Property Name="interval" Type="int" />
+          <Property Name="ownerid" Type="int" />
+          <Property Name="signin" Type="datetime" />
+          <Property Name="lastupdate" Type="datetime" />
         </EntityType>
         <EntityContainer Name="IOTModelStoreContainer">
           <EntitySet Name="device" EntityType="Self.device" Schema="dbo" store:Type="Tables" />
@@ -37,6 +40,9 @@
           <Property Name="start_time" Type="DateTime" Precision="3" />
           <Property Name="end_time" Type="DateTime" Precision="3" />
           <Property Name="interval" Type="Int32" />
+          <Property Name="ownerid" Type="Int32" />
+          <Property Name="signin" Type="DateTime" Precision="3" />
+          <Property Name="lastupdate" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityContainer Name="IOTEntities1" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="device" EntityType="Self.device" />
@@ -50,6 +56,9 @@
           <EntitySetMapping Name="device">
             <EntityTypeMapping TypeName="IOTModel.device">
               <MappingFragment StoreEntitySet="device">
+                <ScalarProperty Name="lastupdate" ColumnName="lastupdate" />
+                <ScalarProperty Name="signin" ColumnName="signin" />
+                <ScalarProperty Name="ownerid" ColumnName="ownerid" />
                 <ScalarProperty Name="deviceid" ColumnName="deviceid" />
                 <ScalarProperty Name="macid" ColumnName="macid" />
                 <ScalarProperty Name="wifiip" ColumnName="wifiip" />

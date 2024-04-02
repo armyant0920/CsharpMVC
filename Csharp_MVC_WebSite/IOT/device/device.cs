@@ -22,5 +22,8 @@ namespace Csharp_MVC_WebSite.IOT.device
         public Nullable<System.DateTime> start_time { get; set; }
         public Nullable<System.DateTime> end_time { get; set; }
         public Nullable<int> interval { get; set; }
+        public Nullable<int> ownerid { get; set; }
+        public Nullable<System.DateTime> signin { get; set; }
+        public Nullable<System.DateTime> lastupdate { get; set; }
     }
 }

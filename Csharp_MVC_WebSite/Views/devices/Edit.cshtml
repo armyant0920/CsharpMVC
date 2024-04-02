@@ -29,7 +29,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.deviceid, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-               <span class="readonly-input">@Model.deviceid</span>
+                <span class="readonly-input">@Model.deviceid</span>
             </div>
         </div>
 
@@ -40,7 +40,7 @@
             </div>
         </div>
 
-    
+
 
         <div class="form-group">
             @Html.LabelFor(model => model.wifiip, htmlAttributes: new { @class = "control-label col-md-2" })
@@ -87,6 +87,14 @@
             <div class="col-md-10">
                 @Html.EditorFor(model => model.interval, new { htmlAttributes = new { @class = "form-control" } })
                 @Html.ValidationMessageFor(model => model.interval, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ownerid, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ownerid, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.ownerid, "", new { @class = "text-danger" })
             </div>
         </div>
 

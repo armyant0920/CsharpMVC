@@ -127,6 +127,8 @@ namespace Csharp_MVC_WebSite.Controllers
             return View(device);
         }
 
+       
+
         // GET: devices/Delete/5
         public async Task<ActionResult> Delete(string macid)
         {
@@ -161,15 +163,23 @@ namespace Csharp_MVC_WebSite.Controllers
             {
                 //執行加入動作
                 device new_device = new device();
+                new_device.status = 1;
                 new_device.macid = macid;
                 new_device.wifiip = wifiip;
                 new_device.description = description;
                 new_device.interval = interval;
+                new_device.signin = DateTime.Now;
                 db.device.Add(new_device);
+                await db.SaveChangesAsync();
                 return Content("register new device success");
             }
             else {
-                return Content(string.Format($"check device:{macid} is online"));
+                //若已存在,但wifi有變更,更新wifi(否則server找不到設備)
+                existDevice.wifiip = wifiip;
+                existDevice.lastupdate = DateTime.Now;
+                await db.SaveChangesAsync();
+                    
+                return Content(string.Format($"check device:{macid} wifi:{wifiip} is online"));
             
             }
           
