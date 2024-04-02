@@ -9,10 +9,11 @@
 
 namespace Csharp_MVC_WebSite.EF
 {
+    using Csharp_MVC_WebSite.Models;
     using System;
     using System.Collections.Generic;
     
-    public partial class Product
+    public partial class Product:BaseModel
     {
         public string brandno { get; set; }
         public string brandname { get; set; }
@@ -22,11 +23,11 @@ namespace Csharp_MVC_WebSite.EF
         public string productseries { get; set; }
         public string productcategory { get; set; }
         public string skintype { get; set; }
-        public Nullable<int> productprice { get; set; }
-        public Nullable<int> imagepath { get; set; }
+        public int productprice { get; set; }//Nullable<int>
+        public int imagepath { get; set; }//Nullable<int>
         public string identify { get; set; }
-        public Nullable<int> productstatus { get; set; }
-        public Nullable<int> status { get; set; }
-        public Nullable<int> stock { get; set; }
+        public int productstatus { get; set; }//Nullable<int>
+        public int status { get; set; }//Nullable<int>
+        public int stock { get; set; }//Nullable<int>
     }
 }

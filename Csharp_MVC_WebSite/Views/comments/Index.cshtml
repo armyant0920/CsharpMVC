@@ -1,0 +1,83 @@
+﻿@model IEnumerable<Csharp_MVC_WebSite.EF.comment>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+    <p>
+        @Html.ActionLink("Create New", "Create")
+    </p>
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.commentTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.contentBox)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.editTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.keynumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.type)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.identify)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MemberBean.account)
+            </th>
+            <th></th>
+        </tr>
+    
+    @foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.commentTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.contentBox)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.editTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.keynumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.type)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.identify)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MemberBean.account)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id=item.commentId }) |
+                @Html.ActionLink("Details", "Details", new { id=item.commentId }) |
+                @Html.ActionLink("Delete", "Delete", new { id=item.commentId })
+            </td>
+        </tr>
+    }
+    
+    </table>
+</body>
+</html>

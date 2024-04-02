@@ -1,4 +1,5 @@
 ﻿using Csharp_MVC_WebSite.DBTool;
+using Csharp_MVC_WebSite.EF;
 using Csharp_MVC_WebSite.Models;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,7 @@ namespace Csharp_MVC_WebSite.Service
     public class MemberService
     {
         private SqlDbHelper _dbHelper;
+        private projectEntities _dbcontext;
 
         public MemberService()
         {
@@ -24,10 +26,13 @@ namespace Csharp_MVC_WebSite.Service
                 string connstr = ConfigurationManager.AppSettings["connectString"];
                     _dbHelper = new SqlDbHelper(connstr);
             }
+            if (_dbcontext == null) { 
+                _dbcontext = new projectEntities();
+            }
 
         }
 
-        public MemberBean LoginValid(string account,string pwd) {
+        public Models.MemberBean LoginValid(string account,string pwd) {
 
             
             Dictionary<string, string> dict = new Dictionary<string, string>();
@@ -47,18 +52,18 @@ namespace Csharp_MVC_WebSite.Service
 
             }
 
-            MemberBean member = new MemberBean();
+            Models.MemberBean member = new Models.MemberBean();
             member.SetValueFromDataRow( row);
 
             return member;
         }
 
-        public async Task<List<MemberBean>> getMemberList() {
+        public async Task<List<Models.MemberBean>> getMemberList() {
             string sql = "select * from memberbean";
             DataTable dt = await _dbHelper.getDataTableAsync(sql);
-            List<MemberBean> list = new List<MemberBean>();
+            List<Models.MemberBean> list = new List<Models.MemberBean>();
             foreach(DataRow dr in dt.Rows) { 
-                var member = new MemberBean();
+                var member = new Models.MemberBean();
                 member.SetValueFromDataRow(dr);
                 list.Add(member);
             }
@@ -67,6 +72,8 @@ namespace Csharp_MVC_WebSite.Service
                 
         
         }
+
+     
 
 
         public static string EncryptMD5(string input)

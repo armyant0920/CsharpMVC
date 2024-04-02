@@ -1,19 +1,23 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ViewBag.Title - 我的 ASP.NET 應用程式</title>
     @Styles.Render("~/Content/css")
-    @Scripts.Render("~/bundles/modernizr")
 
-  
+    @Scripts.Render("~/bundles/modernizr")
+    @*將Jquery移到header,否則會有載入先後順序問題,造成使用Jquery的語法失效*@
+    @Scripts.Render("~/bundles/jquery")
+    <link rel="stylesheet" type="text/css"  href="~/Custom/CSS/Common.css" />
+    
+
 </head>
 <body>
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
         <div class="container">
-            @Html.ActionLink("應用程式名稱", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            @Html.ActionLink(Resources.Resource.lb_hello , "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
             <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="切換導覽" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -27,8 +31,30 @@
                     <li>@Html.ActionLink("會員", "Details", "Member", new { area = "" }, new { @class = "nav-link" })</li>
 
                     <li>@Html.ActionLink("產品", "Index", "Products", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("IOT", "Index", "devices", new { area = "" }, new { @class = "nav-link" })</li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <label id="lblMenuLanguage">Language</label>
+                            @*@Resources.Content.lblMenuLanguage*@
+                        </a>
+                        @*<div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <a class="dropdown-item" href="~/Home/ChangeLanguage?lang=en">English</a>
+                <a class="dropdown-item" href="~/Home/ChangeLanguage?lang=zh-TW">繁體中文</a>
+                <a class="dropdown-item" href="~/Home/ChangeLanguage?lang=zh-CN">简体中文</a>
+
+            </div>*@
+                    </li>
+                    <li><a href="~/Home/ChangeLanguage?lang=en">English</a>    </li>
+                    <li><a href="~/Home/ChangeLanguage?lang=zh-TW">繁體中文</a></li>
+                    <li><a href="~/Home/ChangeLanguage?lang=zh-CN">简体中文</a></li>
 
                 </ul>
+                <div>
+
+
+
+                </div>
                 <div style="color:white">
                     @{
 
@@ -61,7 +87,7 @@
         </footer>
     </div>
 
-    @Scripts.Render("~/bundles/jquery")
+  
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
 
@@ -69,7 +95,7 @@
     {
 
 
-<script>
+        <script>
             alert("first time enter");
             @{Session["enter"] = false;}
         </script>

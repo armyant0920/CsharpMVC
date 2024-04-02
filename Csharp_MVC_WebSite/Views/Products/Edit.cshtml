@@ -6,10 +6,10 @@
 
 <h2>Edit</h2>
 
-@using (Html.BeginForm())
+@using (Html.BeginForm("Edit","Products",FormMethod.Post,new { enctype = "multipart/form-data" }))
 {
     @Html.AntiForgeryToken()
-    
+
     <div class="form-horizontal">
         <h4>Product</h4>
         <hr />
@@ -85,6 +85,13 @@
             <div class="col-md-10">
                 @Html.EditorFor(model => model.imagepath, new { htmlAttributes = new { @class = "form-control" } })
                 @Html.ValidationMessageFor(model => model.imagepath, "", new { @class = "text-danger" })
+
+
+                <img class="preview" id="imageDemo"
+                     @{ if (Model.imagepath >= 0) { <text> src="@Url.Action("GetImage", "Image", new { id = Model.imagepath })" </text>  } else { <text> src="" </text>  } }
+                     alt="product pic" style="width:auto;max-width:160px;height:auto;max-height:160px" />
+                <input name="imageFile" type="file" accept="image/*" />
+
             </div>
         </div>
 
@@ -93,6 +100,7 @@
             <div class="col-md-10">
                 @Html.EditorFor(model => model.identify, new { htmlAttributes = new { @class = "form-control" } })
                 @Html.ValidationMessageFor(model => model.identify, "", new { @class = "text-danger" })
+
             </div>
         </div>
 
@@ -122,7 +130,7 @@
 
         <div class="form-group">
             <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Save" class="btn btn-default" />
+                <input type="submit" value="Save" />
             </div>
         </div>
     </div>
@@ -131,3 +139,25 @@
 <div>
     @Html.ActionLink("Back to List", "Index")
 </div>
+
+<script src="~/Custom/JS/preview.js"></script>
+@*<script type="text/javascript">
+$(document).ready(function () {
+	$('#imageFile').change(function () {
+
+		var imageFile = $('#imageFile')[0].files[0];
+		var reader = new FileReader;
+		reader.onload = function (e) {
+			$('#imageDemo').attr('src', e.target.result);
+		};
+		reader.readAsDataURL(imageFile);
+	});
+
+	$('#videoFile').change(function () {
+
+		console.log("video file change");
+
+
+	});
+});
+</script>*@

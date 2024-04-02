@@ -1,0 +1,90 @@
+﻿@model Csharp_MVC_WebSite.EF.comment
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Details</title>
+</head>
+<body>
+    <div>
+        <h4>comment</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.commentTime)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.commentTime)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.contentBox)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.contentBox)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.editTime)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.editTime)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.keynumber)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.keynumber)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.status)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.status)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.type)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.type)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.identify)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.identify)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.MemberBean.account)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.MemberBean.account)
+            </dd>
+    
+        </dl>
+    </div>
+    <p>
+        @Html.ActionLink("Edit", "Edit", new { id = Model.commentId }) |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+</body>
+</html>

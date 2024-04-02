@@ -1,5 +1,6 @@
 ﻿@{
     ViewBag.Title = "Home Page";
+
 }
 
 <main>
@@ -29,5 +30,17 @@
             <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
             <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
         </section>
+    </div>
+
+    <div class="row">
+        @foreach(Csharp_MVC_WebSite.EF.Product product in ViewBag.productlist) { 
+            <p>
+                <h1>test</h1> 
+                <img src="@Url.Action("GetImage","Image",new {id = product.imagepath})" alt="pic"  style="width:auto;max-width:80px;height:auto;max-height:80px" />
+
+
+            </p>
+        
+        }
     </div>
 </main>

@@ -1,22 +1,38 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using Csharp_MVC_WebSite.EF;
+using System.Transactions;
+using System.Runtime.CompilerServices;
+using Csharp_MVC_WebSite.Service;
+using System.Threading.Tasks;
 
 namespace Csharp_MVC_WebSite.Controllers
 {
     public class ProductsController : Controller
     {
         private projectEntities db = new projectEntities();
+        private ImageService _imgserive = new ImageService();
 
         // GET: Products
         public ActionResult Index()
         {
             return View(db.Product.ToList());
+        }
+
+        public ActionResult ProductList()
+        {
+            return View(db.Product.ToList());
+        }
+
+        public ActionResult Empty() {
+            return View();
+        
         }
 
         // GET: Products/Details/5
@@ -58,6 +74,7 @@ namespace Csharp_MVC_WebSite.Controllers
         }
 
         // GET: Products/Edit/5
+        [Authorize]
         public ActionResult Edit(int? id)
         {
             if (id == null)
@@ -77,13 +94,42 @@ namespace Csharp_MVC_WebSite.Controllers
         // 如需詳細資料，請參閱 https://go.microsoft.com/fwlink/?LinkId=317598。
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit([Bind(Include = "brandno,brandname,producttype,productno,productname,productseries,productcategory,skintype,productprice,imagepath,identify,productstatus,status,stock")] Product product)
+        public async Task<ActionResult> Edit([Bind(Include = "brandno,brandname,producttype,productno,productname,productseries,productcategory,skintype,productprice,imagepath,identify,productstatus,status,stock")] Product product, HttpPostedFileBase imageFile)//, HttpPostedFileBase test, HttpFileCollection imageFile HttpPostedFileBase
         {
-            if (ModelState.IsValid)
+            //var image = imageFile;
+            var test = imageFile;
+            //var files = Request.Files;
+            //HttpPostedFileBase test = files[0];
+
+            if ( ModelState.IsValid)//ModelState.IsValid
             {
-                db.Entry(product).State = EntityState.Modified;
-                db.SaveChanges();
-                return RedirectToAction("Index");
+                try
+                {
+                    using (var scope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
+                    {
+                        //加入圖片上傳邏輯
+                        int imgid=await _imgserive.SaveImage(test);
+                        if (imgid <= 0) {
+
+                            throw new Exception("save image fail");
+                        }
+
+                        db.Entry(product).State = EntityState.Modified;
+                        product.imagepath = imgid;
+                        await db.SaveChangesAsync();
+                        scope.Complete();
+                    }
+                    return RedirectToAction("Index");
+
+
+                }
+                catch (Exception ex)
+                {
+
+                    Console.WriteLine(ex.Message);
+
+                }
+
             }
             return View(product);
         }

@@ -1,6 +1,7 @@
 ﻿using Csharp_MVC_WebSite.Service;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
@@ -19,20 +20,18 @@ namespace Csharp_MVC_WebSite.Controllers
         
         public async Task<ActionResult> GetImage(int id)
         {
-            byte[] imageData =await _service.GetImage(id);
-           
+            byte[] imageData = await _service.GetImage(id);
 
-            if (imageData == null || imageData.Length<=0) {
-                //return HttpNotFound();
-                string defaultImagePath = Server.MapPath("~/Content/noImage.jpg");
+
+            if (imageData == null || imageData.Length <= 0)
+            {
+                //return HttpNotFound();              
+                string defaultImagePath = Server.MapPath(ConfigurationManager.AppSettings["NOIMAGE"]);
                 imageData = System.IO.File.ReadAllBytes(defaultImagePath);
                 return File(imageData, "image/jpeg");
             }
 
-          
-
-            return File(imageData, "image/jpeg");
-        
+            return File(imageData, "image/jpeg");      
         
         }
 
@@ -83,6 +82,7 @@ namespace Csharp_MVC_WebSite.Controllers
             try
             {
                 // TODO: Add update logic here
+                //_service.
 
                 return RedirectToAction("Index");
             }
