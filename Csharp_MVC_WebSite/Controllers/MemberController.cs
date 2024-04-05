@@ -1,9 +1,12 @@
-﻿using Csharp_MVC_WebSite.Models;
+﻿using Csharp_MVC_WebSite.EF;
+using Csharp_MVC_WebSite.Models;
+using Csharp_MVC_WebSite.Models.ViewModel;
 using Csharp_MVC_WebSite.Service;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Web;
 
@@ -15,15 +18,32 @@ namespace Csharp_MVC_WebSite.Controllers
     public class MemberController : Controller
     {
         private MemberService _service;
+        private projectEntities _projectEntities;
         public MemberController() {
             if (_service == null) { 
                 _service = new MemberService();
             }
+            _projectEntities = new projectEntities();
         }
         // GET: Member
         public ActionResult Index()
         {
             return View();
+        }
+
+        /// <summary>
+        /// 回傳個人資訊
+        /// </summary>
+        /// <returns></returns>
+        [Authorize]
+        public ActionResult Personal() {
+            PersonalVM person = new PersonalVM();
+
+            int memberid = ((Models.MemberBean)Session["member"]).memberid;
+            person.Member = _projectEntities.MemberBean.Find(memberid);
+            person.blogs =  _projectEntities.blog.Where(b=>b.member==person.Member.memberid).ToList();
+            person.attendances = _projectEntities.Attendance.Where(a=>a.member_id==person.Member.memberid).ToList() ;
+            return View(person);        
         }
 
         /// <summary>
@@ -34,7 +54,7 @@ namespace Csharp_MVC_WebSite.Controllers
         public async Task<ActionResult> Details()
         {
             //DataTable members = await _service.getMemberList();
-            List<MemberBean> list = await _service.getMemberList();
+            List<Models.MemberBean> list = await _service.getMemberList();
             
             return View(list);
         }
@@ -43,7 +63,7 @@ namespace Csharp_MVC_WebSite.Controllers
 
         public async Task<ActionResult> GetAllMembers() {
 
-            List<MemberBean> list = await _service.getMemberList();
+            List<Models.MemberBean> list = await _service.getMemberList();
 
             if (list == null || list.Count <= 0) { 
                 return HttpNotFound();
@@ -58,13 +78,15 @@ namespace Csharp_MVC_WebSite.Controllers
 
         [HttpPost]
         [AllowAnonymous]
-        public ActionResult Login(string memberid,string pwd) {
+        public ActionResult Login(string account,string pwd) {
 
             bool isValid;
 
             try {
-                MemberBean member = _service.LoginValid(memberid,pwd);
+                Models.MemberBean member = _service.LoginValid(account,pwd);
                 FormsAuthentication.RedirectFromLoginPage(member.name,true);
+                Session.Add("member",member);
+                Session.Add("account", member.account);
                 return RedirectToAction("Index", "Home");
                 //isValid = _service.LoginValid(memberid, pwd);
             }

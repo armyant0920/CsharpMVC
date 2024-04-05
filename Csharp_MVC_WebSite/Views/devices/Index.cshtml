@@ -50,7 +50,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.lastupdate)
             </th>
-            <th></th>
+            <th>
+                <label>操作</label>
+            </th>
         </tr>
     
     @foreach (var item in Model) {
@@ -68,7 +70,9 @@
                 @Html.DisplayFor(modelItem => item.description)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.status)
+         
+                @(item.status==0?"false":"true")
+                @*@Html.DisplayFor(modelItem => item.status)*@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.start_time)

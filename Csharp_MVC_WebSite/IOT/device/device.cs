@@ -11,19 +11,31 @@ namespace Csharp_MVC_WebSite.IOT.device
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.ComponentModel;
+
     public partial class device
     {
+        [DisplayName("設備ID")]
         public int deviceid { get; set; }
+        [DisplayName("MACID")]
         public string macid { get; set; }
+        [DisplayName("設備IP")]
         public string wifiip { get; set; }
+        [DisplayName("備註")]
         public string description { get; set; }
+        [DisplayName("連線中")]
         public Nullable<int> status { get; set; }
+        [DisplayName("啟動任務時間")]
         public Nullable<System.DateTime> start_time { get; set; }
+        [DisplayName("結束任務時間")]
         public Nullable<System.DateTime> end_time { get; set; }
+        [DisplayName("執行頻率(分)")]
         public Nullable<int> interval { get; set; }
+        [DisplayName("使用者")]
         public Nullable<int> ownerid { get; set; }
+        [DisplayName("註冊時間")]
         public Nullable<System.DateTime> signin { get; set; }
+        [DisplayName("最後更新")]
         public Nullable<System.DateTime> lastupdate { get; set; }
     }
 }
