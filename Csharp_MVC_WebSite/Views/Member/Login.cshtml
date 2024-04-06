@@ -6,7 +6,16 @@
 <h2>Login</h2>
 @using (Html.BeginForm())
 {
-    <div class="form-group">
+
+
+<div class="form-group">
+        @{
+            if (!string.IsNullOrEmpty(ViewBag.error)) { 
+                <h1>@ViewBag.error</h1>
+            }
+
+        }
+
         <label>帳號</label>
         <input type="text" name="account" class="form-control" required />
     </div>

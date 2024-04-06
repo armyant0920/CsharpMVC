@@ -29,11 +29,22 @@ namespace Csharp_MVC_WebSite.Models
 
                     try {
                         Type t = info.PropertyType;
-                        
-                        var value=Convert.ChangeType(o, t);
-                        info.SetValue(this, o);
 
-                    } catch (Exception ex) { 
+                        if (t == typeof(DateTime)) {
+                            DateTime time = DateTime.Parse(o.ToString());
+                            info.SetValue(this, time);
+                        }
+                        else
+                        {
+                            var value = Convert.ChangeType(o, t);
+                            info.SetValue(this, o);
+
+                        }
+
+                        
+
+                    } 
+                    catch (Exception ex) { 
                         Console.WriteLine(ex.Message);
                     }                 
                 }     

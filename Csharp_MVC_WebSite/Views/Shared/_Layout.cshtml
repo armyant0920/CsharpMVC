@@ -81,7 +81,19 @@
                             @Html.ActionLink(User.Identity.Name, "Personal", "Member")
 
                             @*<h1>@User.Identity.Name</h1>*@
-                            @Html.ActionLink("登出", "LogOut", "Member")
+                            @Html.ActionLink("登出", "LogOut", "Member", null, new { id = "logoutLink" })
+                            <script>
+                                $(document).ready(function () {
+                                    $("#logoutLink").click(function (e) {
+                                        if (!confirm("LOGOUT?")) {
+                                            e.preventDefault();
+                                        }
+                                    });
+                                });
+
+                                //alert("first time enter");
+                                @{Session["enter"] = false;}
+                             </script>
                         }
                         else
                         {
@@ -113,10 +125,7 @@
     {
 
 
-        <script>
-            alert("first time enter");
-            @{Session["enter"] = false;}
-        </script>
+        
 
     }
 </body>

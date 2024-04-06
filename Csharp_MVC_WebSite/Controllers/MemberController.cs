@@ -72,7 +72,10 @@ namespace Csharp_MVC_WebSite.Controllers
         }
 
         [AllowAnonymous]
-        public ActionResult Login() { 
+        public ActionResult Login() {
+            if (!string.IsNullOrEmpty(Request.QueryString["error"])) { 
+                ViewBag.Error = Request.QueryString["error"];
+            }
             return View();
         }
 
