@@ -12,6 +12,7 @@ using System.Net.Http;
 using System.Data.Entity.Core.Metadata.Edm;
 using System.Text;
 using Microsoft.SqlServer.Server;
+using Csharp_MVC_WebSite.Auth;
 
 namespace Csharp_MVC_WebSite.Controllers
 {
@@ -20,12 +21,15 @@ namespace Csharp_MVC_WebSite.Controllers
         private IOTEntities1 db = new IOTEntities1();
 
         // GET: devices
+
+        [MyAuth(AuthLevel = MyAuth.AuthoriztionLevel.Normal)]
         public async Task<ActionResult> Index()
         {
             return View(await db.device.ToListAsync());
         }
 
         // GET: devices/Details/5
+        [MyAuth(AuthLevel = MyAuth.AuthoriztionLevel.Admin)]
         public async Task<ActionResult> Details(string macid)
         {
             if (macid==null)
@@ -85,6 +89,7 @@ namespace Csharp_MVC_WebSite.Controllers
         }
 
         // GET: devices/Edit/5
+        [MyAuth(AuthLevel = MyAuth.AuthoriztionLevel.Admin)]
         public async Task<ActionResult> Edit(string macid)
         {
             if (macid==null)

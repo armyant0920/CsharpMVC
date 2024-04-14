@@ -37,7 +37,7 @@ namespace Csharp_MVC_WebSite.Service
             
             Dictionary<string, string> dict = new Dictionary<string, string>();
             dict.Add("account", account);
-            string sql = "select memberid,account,password,email,birth,gender,name from memberbean where account = @account";
+            string sql = "select memberid,account,password,email,birth,gender,name,level from memberbean where account = @account";
             DataTable dt = _dbHelper.getDataTable(sql, dict);
             if (dt == null || dt.Rows.Count <= 0) {
                 throw new Exception("account not exist");

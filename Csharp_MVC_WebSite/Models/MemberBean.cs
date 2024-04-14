@@ -24,6 +24,8 @@ namespace Csharp_MVC_WebSite.Models
         [Range(1,int.MaxValue,ErrorMessage ="ID必須為大於0的正整數")]
         public int iconid { get; set; }
 
+        public int level { get; set; }
+
 
 
      

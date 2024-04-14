@@ -8,11 +8,17 @@
 
 <p>
     @Html.ActionLink("Create New", "Create")
+
 </p>
+
 <table class="table">
+    @Html.DropDownList("DDL", Enumerable.Empty<SelectListItem>(), "select One", new {size=10,maxlength=10,id="MYDDL"})
+
+
     <tr>
         <th>
             @Html.DisplayNameFor(model => model.brandno)
+
         </th>
         <th>
             @Html.DisplayNameFor(model => model.brandname)
@@ -53,55 +59,57 @@
         <th></th>
     </tr>
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.brandno)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.brandname)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.producttype)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.productname)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.productseries)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.productcategory)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.skintype)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.productprice)
-        </td>
-        <td>
-            @*@Html.DisplayFor(modelItem => item.imagepath)*@
-            <img src="@Url.Action("GetImage","Image",new {id=item.imagepath})" alt="product pic" style="width:auto;max-width:80px;height:auto;max-height:80px" />
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.identify)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.productstatus)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.status)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.stock)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.productno }) |
-            @Html.ActionLink("Details", "Details", new { id=item.productno }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.productno })
-        </td>
-    </tr>
-}
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.brandno)
+
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.brandname)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.producttype)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.productname)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.productseries)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.productcategory)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.skintype)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.productprice)
+            </td>
+            <td>
+                @*@Html.DisplayFor(modelItem => item.imagepath)*@
+                <img src="@Url.Action("GetImage","Image",new {id=item.imagepath})" alt="product pic" style="width:auto;max-width:80px;height:auto;max-height:80px" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.identify)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.productstatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.stock)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.productno }) |
+                @Html.ActionLink("Details", "Details", new { id = item.productno }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.productno })
+            </td>
+        </tr>
+    }
 
 </table>
 
@@ -116,4 +124,41 @@
 
     //    //alert('test');
     //});
+
+    $(document).ready(function () {
+
+
+        $("#MYDDL").on('click', function () {
+            console.log("ddl click?");
+            $("#MYDDL").empty();
+            $("#MYDDL").append($('<option>',
+                {
+                    text: "test1",
+                    value: "test1"
+                }));
+            $("#MYDDL").append($('<option>',
+                {
+                    text: "test2",
+                    value: "test2"
+                }));
+            var rnd = Math.random();
+            if (rnd > 0.5) {
+                $("#MYDDL").append($('<option>',
+                    {
+                        text: "test3",
+                        value: "test3"
+                    }));
+            }
+
+        });
+
+        $("#MYDDL").on('mousedown', 'option', function (event) {
+ 
+            event.stopPropagation(); // 阻止事件冒泡
+            console.log('Option clicked: ' + $(this).text());
+
+
+        });
+    });
+
     </script>
