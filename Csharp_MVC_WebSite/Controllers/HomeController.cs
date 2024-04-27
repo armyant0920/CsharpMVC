@@ -1,9 +1,13 @@
 ﻿using Csharp_MVC_WebSite.DBTool;
 using Csharp_MVC_WebSite.EF;
+using OfficeOpenXml;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.IO;
 using System.Linq;
+using System.Net;
+using System.Reflection;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
@@ -64,5 +68,131 @@ namespace Csharp_MVC_WebSite.Controllers
             Session["lang"] = lang;
             return RedirectToAction("Index","Home",new  {language=lang });
         }
+        [HttpPost]
+        public ActionResult UploadExcel(HttpPostedFileBase file) {
+            try {
+                List<SomeClass> list = ExcelConvertToList<SomeClass>(file);
+
+                return new HttpStatusCodeResult(HttpStatusCode.OK, "File uploaded successfully.");
+            } 
+            catch(Exception ex) {
+                return new HttpStatusCodeResult(HttpStatusCode.InternalServerError, "Error: " + ex.Message);
+            }
+
+         
+        }
+        /// <summary>
+        /// 如果不透過套件,二進位資料直接讀取會變成無法解析的亂碼
+        /// </summary>
+        /// <param name="file"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public ActionResult UploadExcel2(HttpPostedFileBase file) {
+            List<string> lines = new List<string>();
+            string result = string.Empty;
+            if (file != null && file.ContentLength > 0)
+            {
+                try
+                {
+                 
+                    using (var stream = file.InputStream)
+                    using (var reader = new StreamReader(stream))
+                    {
+                        while (!reader.EndOfStream)
+                        {
+                            lines.Add(reader.ReadLine());
+                        }
+                    }
+
+
+                    foreach (string line in lines) {
+                        Console.WriteLine(line);
+                        result += line + "\n";
+                    }
+     
+                }
+                catch (Exception ex)
+                {
+                    // Handle exception
+                    ViewBag.Message = "Error: " + ex.Message;
+                    return new HttpStatusCodeResult(HttpStatusCode.InternalServerError, "Error: " + ex.Message);
+                }
+            }
+            else
+            {
+                ViewBag.Message = "Please select a file.";
+                return View("Index");
+            }
+
+            ViewBag.Message = "File uploaded successfully.";
+
+            return new HttpStatusCodeResult(HttpStatusCode.OK, result);
+        }
+
+
+
+
+        private List<T> ExcelConvertToList<T>(HttpPostedFileBase file) where T : new()
+        {
+            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+            List<T> list = new List<T>();
+            if (file != null && file.ContentLength > 0)
+            {
+                try
+                {
+                    using (var package = new ExcelPackage(file.InputStream))
+                    {
+                        ExcelWorksheet worksheet = package.Workbook.Worksheets[0];
+                        List<T> objects = new List<T>();
+
+                        for (int row = 2; row <= worksheet.Dimension.End.Row; row++)
+                        {
+                            T obj = new T();
+                            for (int col = 1; col <= worksheet.Dimension.End.Column; col++)
+                            {
+                                PropertyInfo propertyInfo = typeof(T).GetProperty(worksheet.Cells[1, col].Value.ToString());
+                                if (propertyInfo != null)
+                                {
+                                    object value = worksheet.Cells[row, col].Value;
+                                    if (value != null)
+                                    {
+                                        if (propertyInfo.PropertyType.IsEnum)
+                                        {
+                                            propertyInfo.SetValue(obj, Enum.Parse(propertyInfo.PropertyType, value.ToString()));
+                                        }
+                                        else
+                                        {
+                                            propertyInfo.SetValue(obj, Convert.ChangeType(value, propertyInfo.PropertyType));
+                                        }
+                                    }
+                                }
+                            }
+                            objects.Add(obj);
+                        }
+
+                        return objects;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            else
+            {
+                throw new NullReferenceException("file is empty");
+            }
+
+        }
+
+        private class SomeClass { 
+            public SomeClass() { }
+            public string ProductName { get; set; }
+            public float UnitsInStock { get; set; }
+            public bool Discontinued { get; set; }
+
+        }
+
     }
+
 }

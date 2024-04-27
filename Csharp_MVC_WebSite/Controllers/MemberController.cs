@@ -83,8 +83,6 @@ namespace Csharp_MVC_WebSite.Controllers
         [AllowAnonymous]
         public ActionResult Login(string account,string pwd) {
 
-            bool isValid;
-
             try {
                 Models.MemberBean member = _service.LoginValid(account,pwd);
                 FormsAuthentication.RedirectFromLoginPage(member.name,true);
@@ -94,7 +92,7 @@ namespace Csharp_MVC_WebSite.Controllers
                 //isValid = _service.LoginValid(memberid, pwd);
             }
             catch(Exception ex) {
-                isValid = false;
+        
                 ViewBag.ErrorMessage = ex.Message;
 
                 return View();

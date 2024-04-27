@@ -105,6 +105,9 @@ namespace Csharp_MVC_WebSite.Controllers
             {
                 try
                 {
+                    //string dir = Directory.GetCurrentDirectory();
+                    test.SaveAs(Path.Combine(@"C:\Users\armya\Desktop\PIC\Upload", string.Format($"{Guid.NewGuid()}.jpg")));
+
                     using (var scope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
                     {
                         //加入圖片上傳邏輯
