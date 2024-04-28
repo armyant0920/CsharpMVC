@@ -1,5 +1,7 @@
 ﻿using Csharp_MVC_WebSite.DBTool;
 using Csharp_MVC_WebSite.EF;
+using NPOI.SS.UserModel;
+using NPOI.XSSF.UserModel;
 using OfficeOpenXml;
 using System;
 using System.Collections.Generic;
@@ -71,7 +73,8 @@ namespace Csharp_MVC_WebSite.Controllers
         [HttpPost]
         public ActionResult UploadExcel(HttpPostedFileBase file) {
             try {
-                List<SomeClass> list = ExcelConvertToList<SomeClass>(file);
+                //List<SomeClass> list = ExcelConvertToList<SomeClass>(file);
+                List<SomeClass> list = NPOIConvert<SomeClass>(file);
 
                 return new HttpStatusCodeResult(HttpStatusCode.OK, "File uploaded successfully.");
             } 
@@ -131,6 +134,69 @@ namespace Csharp_MVC_WebSite.Controllers
 
 
 
+        private List<T> NPOIConvert<T>(HttpPostedFileBase file) where T : new()
+        {
+            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+            List<T> list = new List<T>();
+            if (file != null && file.ContentLength > 0)
+            {
+                try
+                {
+                    using (var stream =file.InputStream)
+                    {
+                        IWorkbook workbook = new XSSFWorkbook(stream);
+                        ISheet sheet = workbook.GetSheetAt(0);
+                   
+                        List<T> objects = new List<T>();
+                        IRow headRow = sheet.GetRow(0);
+                        int cellCount = headRow.Cells.Count;
+
+                        for (int i=sheet.FirstRowNum+1; i <= sheet.LastRowNum; i++)
+                        {
+                            IRow row = sheet.GetRow(i);
+                            if (row == null || row.Cells.All(cell => cell.CellType == CellType.Blank))
+                                continue;
+
+                            T obj = new T();
+                            for (int j = row.FirstCellNum; j < cellCount; j++)
+                            {
+                                if (j >= 0 && row.GetCell(j) != null)
+                                {
+                                    PropertyInfo propertyInfo = typeof(T).GetProperty(headRow.GetCell(j).StringCellValue);
+                                    if (propertyInfo != null)
+                                    {
+                                        object value = row.GetCell(j).ToString();
+                                        if (value != null)
+                                        {
+                                            if (propertyInfo.PropertyType.IsEnum)
+                                            {
+                                                propertyInfo.SetValue(obj, Enum.Parse(propertyInfo.PropertyType, value.ToString()));
+                                            }
+                                            else
+                                            {
+                                                propertyInfo.SetValue(obj, Convert.ChangeType(value, propertyInfo.PropertyType));
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            objects.Add(obj);
+                        }
+
+                        return objects;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            else
+            {
+                throw new NullReferenceException("file is empty");
+            }
+
+        }
 
         private List<T> ExcelConvertToList<T>(HttpPostedFileBase file) where T : new()
         {
