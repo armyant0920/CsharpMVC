@@ -378,6 +378,7 @@
     <Compile Include="Models\DataRowExtensions.cs" />
     <Compile Include="Models\IOT.cs" />
     <Compile Include="Models\MemberBean.cs" />
+    <Compile Include="Models\TestClass.cs" />
     <Compile Include="Models\ViewModel\PersonalVM.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\DeviceService.cs" />
@@ -504,6 +505,7 @@
     <Content Include="Views\devices\Edit.cshtml" />
     <Content Include="Views\devices\Index.cshtml" />
     <Content Include="Views\Member\Personal.cshtml" />
+    <Content Include="Views\Home\Test.cshtml" />
     <None Include="Web.Azure.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

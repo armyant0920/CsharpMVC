@@ -1,10 +1,12 @@
 ﻿using Csharp_MVC_WebSite.DBTool;
 using Csharp_MVC_WebSite.EF;
+using Csharp_MVC_WebSite.Models;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using OfficeOpenXml;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.IO;
 using System.Linq;
@@ -254,9 +256,49 @@ namespace Csharp_MVC_WebSite.Controllers
         private class SomeClass { 
             public SomeClass() { }
             public string ProductName { get; set; }
+
+            [RegularExpression(@"^\d{1,3}(\.\d{1,2})?$", ErrorMessage = "請輸入正確的格式，最多3位整數和2位小數")]
             public float UnitsInStock { get; set; }
             public bool Discontinued { get; set; }
 
+        }
+
+        public ActionResult SomeTest(string name,string stock,string discount) { 
+        
+            SomeClass some = new SomeClass();
+            some.ProductName = name;
+            some.UnitsInStock=float.Parse(stock);
+            some.Discontinued = bool.Parse(discount);
+            return Json(some,JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult Test() {
+
+            return View();
+        }
+        [HttpPost]
+        public ActionResult Test(TestClass mytest ) {
+            try {
+                if (ModelState.IsValid)
+                {
+                    Console.WriteLine("received:" + mytest);
+                    return View("Index");
+                }
+                else
+                {
+                    return View();
+
+                }
+               
+        
+               
+            }
+            catch (Exception ex) { 
+                Console.WriteLine(ex.Message);
+                //return new HttpStatusCodeResult(HttpStatusCode.BadRequest, ex.Message);
+                return View();
+            }
+            
         }
 
     }
