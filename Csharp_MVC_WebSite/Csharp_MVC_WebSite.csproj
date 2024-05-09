@@ -289,7 +289,7 @@
     <Compile Include="Controllers\IOTController.cs" />
     <Compile Include="Controllers\MemberController.cs" />
     <Compile Include="Controllers\ProductsController.cs" />
-    <Compile Include="DBTool\DbContextHelper.cs" />
+    <Compile Include="DBTool\ControllerHelper.cs" />
     <Compile Include="DBTool\ExcelHelper.cs" />
     <Compile Include="DBTool\SqlDbHelper.cs" />
     <Compile Include="EF\Activity.cs">

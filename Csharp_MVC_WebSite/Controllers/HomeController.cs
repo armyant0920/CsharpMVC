@@ -263,6 +263,21 @@ namespace Csharp_MVC_WebSite.Controllers
 
         }
 
+        public ActionResult AllAction() {
+            Dictionary<string, List<string>> allActions = new Dictionary<string, List<string>>();
+
+            List<string> controllers = ControllerHelper.GetAllController();
+            foreach (string controller in controllers)
+            {
+                List<string> actions = ControllerHelper.GetAllActionNames(controller);
+
+                allActions.Add(controller, actions);
+            }
+
+            return Json(allActions, JsonRequestBehavior.AllowGet);
+
+        }
+
         public ActionResult SomeTest(string name,string stock,string discount) { 
         
             SomeClass some = new SomeClass();
