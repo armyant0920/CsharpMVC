@@ -13,22 +13,24 @@
     @*將Jquery移到header,否則會有載入先後順序問題,造成使用Jquery的語法失效*@
     @Scripts.Render("~/bundles/jquery")
     <link rel="stylesheet" type="text/css" href="~/Custom/CSS/Common.css" />
-
+    <script src="~/scripts/jquery.signalr-2.4.3.min.js"></script>
+    <script src="~/signalr/hubs"></script>
+ 
 
 </head>
 <body>
     @*<script>
-        @{
-            //var account = HttpContext.Current.User.Identity.Name;
-            Csharp_MVC_WebSite.Models.MemberBean member=null;
-            if (Session["member"] != null) {
-                member = (Csharp_MVC_WebSite.Models.MemberBean)Session["member"];
+            @{
+                //var account = HttpContext.Current.User.Identity.Name;
+                Csharp_MVC_WebSite.Models.MemberBean member=null;
+                if (Session["member"] != null) {
+                    member = (Csharp_MVC_WebSite.Models.MemberBean)Session["member"];
+                }
+
+
             }
 
-
-        }
-
-    </script>*@
+        </script>*@
 
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
         <div class="container">
@@ -93,7 +95,7 @@
 
                                 //alert("first time enter");
                                 @{Session["enter"] = false;}
-                             </script>
+                            </script>
                         }
                         else
                         {
@@ -116,6 +118,12 @@
             <p>&copy; @DateTime.Now.Year - 我的 ASP.NET 應用程式</p>
         </footer>
     </div>
+    <div>
+        <input type="text" id="name" placeholder="Enter your name" />
+        <input type="text" id="chat_message" placeholder="Enter your message" />
+        <input type="button" id="sendButton" value="Send" />
+    </div>
+    <ul id="messages"></ul>
 
 
     @Scripts.Render("~/bundles/bootstrap")
@@ -125,8 +133,41 @@
     {
 
 
-        
+
 
     }
+
+
+    <script>
+        $(function () {
+            var chat = $.connection.chatHub;
+
+            chat.client.broadcastMessage = function (name, message) {
+                // 在页面上显示消息
+                //var encodedName = $('<div />').text(name).html();
+                //var encodedMessage = $('<div />').text(chat_message).html();
+
+                $('#messages').append('<li><strong>' + name + '</strong>: ' + message+ '</li>');
+            };
+
+            $.connection.hub.start().done(function () {
+                // 客户端连接成功后执行的操作
+                $('#sendMessage').click(function () {
+                    chat.server.send($('#userName').val(), $('#chat_message').val());
+                    $('#chat_message').val('').focus();
+                });
+            });
+
+            $('#sendButton').click(function () {
+                // 发送消息给服务器
+                var text = $('#chat_message').val();
+                console.log('textt='+text);
+
+                chat.server.sendMessage($('#name').val(), $('#chat_message').val());
+                $('#chat_message').val('').focus();
+            });
+        });
+    </script>
+
 </body>
 </html>
