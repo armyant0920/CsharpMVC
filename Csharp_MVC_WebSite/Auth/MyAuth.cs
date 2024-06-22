@@ -1,4 +1,5 @@
-﻿using Csharp_MVC_WebSite.Models;
+﻿using Csharp_MVC_WebSite.Filter;
+using Csharp_MVC_WebSite.Models;
 using Microsoft.Ajax.Utilities;
 using System;
 using System.Collections.Generic;
@@ -8,6 +9,7 @@ using System.Web.Mvc;
 
 namespace Csharp_MVC_WebSite.Auth
 {
+
     public class MyAuth:ActionFilterAttribute
     {
         public enum AuthoriztionLevel { 

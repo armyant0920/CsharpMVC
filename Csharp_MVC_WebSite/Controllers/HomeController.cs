@@ -1,5 +1,6 @@
 ﻿using Csharp_MVC_WebSite.DBTool;
 using Csharp_MVC_WebSite.EF;
+using Csharp_MVC_WebSite.Filter;
 using Csharp_MVC_WebSite.Models;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
@@ -8,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -18,10 +20,19 @@ using System.Web.Mvc;
 
 namespace Csharp_MVC_WebSite.Controllers
 {
+    [LogActionFilter]
     public class HomeController : Controller
     {
         public async Task<ActionResult> Index()
         {
+            //Trace.WriteLine("this is trace");
+            //Trace.WriteIf(2 > 1, "2>1");
+            //Trace.TraceInformation("info");
+            //Trace.TraceError("Error");
+            //Trace.TraceWarning("warn");
+            //Debug.Assert(false, "this is debug");
+            //Trace.Assert(false,"this is trace");
+
             SqlDbHelper _dbhelper = new SqlDbHelper();
 
             List<Product> list = new List<Product>();

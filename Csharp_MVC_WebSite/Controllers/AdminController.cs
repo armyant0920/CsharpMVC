@@ -1,4 +1,5 @@
-﻿using Microsoft.SqlServer.Server;
+﻿using Csharp_MVC_WebSite.Filter;
+using Microsoft.SqlServer.Server;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,8 @@ namespace Csharp_MVC_WebSite.Controllers
     /// <summary>
     /// 管理員限定的controller,進行參數設定或測試功能
     /// </summary>
-    [Authorize]   
+    [Authorize]
+    [LogActionFilter]
     public class AdminController : Controller
     {
         // GET: Admin

@@ -370,6 +370,7 @@
     <Compile Include="EF\video.cs">
       <DependentUpon>Project.tt</DependentUpon>
     </Compile>
+    <Compile Include="Filter\LogActionFilter.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
