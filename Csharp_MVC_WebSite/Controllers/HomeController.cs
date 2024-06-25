@@ -1,7 +1,10 @@
-﻿using Csharp_MVC_WebSite.DBTool;
+﻿using Azure;
+using Azure.AI.DocumentIntelligence;
+using Csharp_MVC_WebSite.DBTool;
 using Csharp_MVC_WebSite.EF;
 using Csharp_MVC_WebSite.Filter;
 using Csharp_MVC_WebSite.Models;
+using Newtonsoft.Json;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using OfficeOpenXml;
@@ -13,10 +16,14 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Reflection;
+using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
+using System.Windows.Documents;
+using DocumentPage = Azure.AI.DocumentIntelligence.DocumentPage;
 
 namespace Csharp_MVC_WebSite.Controllers
 {
@@ -323,6 +330,176 @@ namespace Csharp_MVC_WebSite.Controllers
                 Console.WriteLine(ex.Message);
                 //return new HttpStatusCodeResult(HttpStatusCode.BadRequest, ex.Message);
                 return View();
+            }
+            
+        }
+
+
+        public async Task<ActionResult> Translate() {
+
+            string key = "f63d7afe37be42f68a23f5a1d5163ed0";
+            string endpoint = "https://api.cognitive.microsofttranslator.com";
+            string location = "eastus";
+            // Input and output languages are defined as parameters.
+            string route = "/translate?api-version=3.0&from=en&to=zh-tw";
+            string textToTranslate = "I would really like to drive your car around the block a few times!";
+            object[] body = new object[] { new { Text = textToTranslate } };
+            var requestBody = JsonConvert.SerializeObject(body);
+
+            using (var client = new HttpClient())
+            using (var request = new HttpRequestMessage())
+            {
+                // Build the request.
+                request.Method = HttpMethod.Post;
+                request.RequestUri = new Uri(endpoint + route);
+                request.Content = new StringContent(requestBody, Encoding.UTF8,"application/json");
+                request.Headers.Add("Ocp-Apim-Subscription-Key", key);
+                // location required if you're using a multi-service or regional (not global) resource.
+                request.Headers.Add("Ocp-Apim-Subscription-Region", location);
+
+                // Send the request and get response.
+                HttpResponseMessage response = await client.SendAsync(request).ConfigureAwait(false);
+                // Read response as a string.
+                string result = await response.Content.ReadAsStringAsync();
+                Console.WriteLine(result);
+                return Json(result);
+                
+            }
+        }
+
+        public async Task<ActionResult> DocumentIntelligence()
+        {
+            try {
+                //set `<your-endpoint>` and `<your-key>` variables with the values from the Azure portal to create your `AzureKeyCredential` and `DocumentIntelligenceClient` instance
+                string endpoint = "https://armyantai.cognitiveservices.azure.com";
+                string key = "fdfe09a092d34f209f6ec6fd222299ed";
+                AzureKeyCredential credential = new AzureKeyCredential(key);
+                DocumentIntelligenceClient client = new DocumentIntelligenceClient(new Uri(endpoint), credential);
+
+                List<string> ans = new List<string>();
+
+                //sample document
+                Uri fileUri = new Uri("https://raw.githubusercontent.com/Azure-Samples/cognitive-services-REST-api-samples/master/curl/form-recognizer/sample-layout.pdf");
+
+                AnalyzeDocumentContent content = new AnalyzeDocumentContent()
+                {
+                    UrlSource = fileUri
+                };
+
+                Operation<AnalyzeResult> operation = await client.AnalyzeDocumentAsync(WaitUntil.Completed, "prebuilt-layout", content);
+
+                AnalyzeResult result = operation.Value;
+
+                foreach (DocumentPage page in result.Pages)
+                {
+
+                    Console.WriteLine($"Document Page {page.PageNumber} has {page.Lines.Count} line(s), {page.Words.Count} word(s)," +
+                        $" and {page.SelectionMarks.Count} selection mark(s).");
+                    ans.Add(string.Format($"Document Page {page.PageNumber} has {page.Lines.Count} line(s), {page.Words.Count} word(s)," +
+                        $" and {page.SelectionMarks.Count} selection mark(s)."));
+                    for (int i = 0; i < page.Lines.Count; i++)
+                    {
+                        DocumentLine line = page.Lines[i];
+
+                        Console.WriteLine($"  Line {i}:");
+                        Console.WriteLine($"    Content: '{line.Content}'");
+                        Console.Write("    Bounding polygon, with points ordered clockwise:");
+                        ans.Add(string.Format($"  Line {i}:"));
+                        ans.Add(string.Format($"    Content: '{line.Content}'"));
+                        ans.Add(string.Format("    Bounding polygon, with points ordered clockwise:"));
+
+                        for (int j = 0; j < line.Polygon.Count; j += 2)
+                        {
+                            Console.Write($" ({line.Polygon[j]}, {line.Polygon[j + 1]})");
+                            ans.Add(string.Format($" ({line.Polygon[j]}, {line.Polygon[j + 1]})"));
+                        }
+
+                        Console.WriteLine();
+                    }
+
+                    for (int i = 0; i < page.SelectionMarks.Count; i++)
+                    {
+                        DocumentSelectionMark selectionMark = page.SelectionMarks[i];
+
+                        Console.WriteLine($"  Selection Mark {i} is {selectionMark.State}.");
+
+                        Console.WriteLine($"    State: {selectionMark.State}");
+
+                        Console.Write("    Bounding polygon, with points ordered clockwise:");
+
+                        ans.Add(string.Format($"  Selection Mark {i} is {selectionMark.State}."));
+                        ans.Add(string.Format($"    State: {selectionMark.State}"));
+                        ans.Add(string.Format("    Bounding polygon, with points ordered clockwise:"));
+
+
+                        //for (int j = 0; j < selectionMark.Polygon.Count; j++)
+                        //{
+                        //    Console.Write($" ({selectionMark.Polygon[j]}, {selectionMark.Polygon[j + 1]})");
+                        //    ans.Add(string.Format($" ({selectionMark.Polygon[j]}, {selectionMark.Polygon[j + 1]})"));
+                        //}
+
+                        Console.WriteLine();
+                    }
+                }
+
+                for (int i = 0; i < result.Paragraphs.Count; i++)
+                {
+                    DocumentParagraph paragraph = result.Paragraphs[i];
+
+                    Console.WriteLine($"Paragraph {i}:");
+                    Console.WriteLine($"  Content: {paragraph.Content}");
+                    ans.Add(string.Format($"Paragraph {i}:"));
+                    ans.Add(string.Format($"  Content: {paragraph.Content}"));
+
+                    if (paragraph.Role != null)
+                    {
+                        Console.WriteLine($"  Role: {paragraph.Role}");
+                        ans.Add(string.Format($"  Role: {paragraph.Role}"));
+                    }
+                }
+
+                foreach (DocumentStyle style in result.Styles)
+                {
+                    // Check the style and style confidence to see if text is handwritten.
+                    // Note that value '0.8' is used as an example.
+
+                    bool isHandwritten = style.IsHandwritten.HasValue && style.IsHandwritten == true;
+
+                    if (isHandwritten && style.Confidence > 0.8)
+                    {
+                        Console.WriteLine($"Handwritten content found:");
+                        ans.Add(string.Format($"Handwritten content found:"));
+
+                        foreach (DocumentSpan span in style.Spans)
+                        {
+                            var handwrittenContent = result.Content.Substring(span.Offset, span.Length);
+                            Console.WriteLine($"  {handwrittenContent}");
+                            ans.Add(string.Format($"  {handwrittenContent}"));
+                        }
+                    }
+                }
+
+                for (int i = 0; i < result.Tables.Count; i++)
+                {
+                    DocumentTable table = result.Tables[i];
+
+                    Console.WriteLine($"Table {i} has {table.RowCount} rows and {table.ColumnCount} columns.");
+
+                    ans.Add(string.Format($"Table {i} has {table.RowCount} rows and {table.ColumnCount} columns."));
+
+                    foreach (DocumentTableCell cell in table.Cells)
+                    {
+                        Console.WriteLine($"  Cell ({cell.RowIndex}, {cell.ColumnIndex}) is a '{cell.Kind}' with content: {cell.Content}");
+                        ans.Add(string.Format($"  Cell ({cell.RowIndex}, {cell.ColumnIndex}) is a '{cell.Kind}' with content: {cell.Content}"));
+                    }
+                }
+                return Json(ans);
+
+            } 
+            catch (Exception ex) 
+            { 
+                Console.WriteLine(ex.Message);
+                return Json(string.Format($"{ex.Message}\n{ex.StackTrace}"));
             }
             
         }
