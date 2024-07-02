@@ -47,7 +47,7 @@ namespace Csharp_MVC_WebSite.Controllers
         // GET: devices/Create
         public ActionResult Create()
         {
-            return View();
+            return View(new device());
         }
 
         // POST: devices/Create

@@ -12,12 +12,14 @@ namespace Csharp_MVC_WebSite.IOT.device
     using System;
     using System.Collections.Generic;
     using System.ComponentModel;
+    using System.ComponentModel.DataAnnotations;
 
     public partial class device
     {
         [DisplayName("設備ID")]
         public int deviceid { get; set; }
         [DisplayName("MACID")]
+        [Required]
         public string macid { get; set; }
         [DisplayName("設備IP")]
         public string wifiip { get; set; }
