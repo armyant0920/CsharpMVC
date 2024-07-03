@@ -308,6 +308,7 @@ namespace Csharp_MVC_WebSite.DBTool
                 }
                 catch (Exception ex)
                 {
+                    Console.WriteLine(ex.Message);
                     //Log4net.ErrorLog("execute transaction occur exception,will roll back ", ex);
                     tran.Rollback();
                     return false;

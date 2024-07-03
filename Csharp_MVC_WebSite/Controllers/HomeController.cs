@@ -8,6 +8,7 @@ using Newtonsoft.Json;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using OfficeOpenXml;
+using StackExchange.Redis;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -30,6 +31,8 @@ namespace Csharp_MVC_WebSite.Controllers
     [LogActionFilter]
     public class HomeController : Controller
     {
+        SqlDbHelper _dbhelper = new SqlDbHelper();
+        IDatabase db = MvcApplication.RedisConnection.GetDatabase();
         public async Task<ActionResult> Index()
         {
             //Trace.WriteLine("this is trace");
@@ -40,13 +43,29 @@ namespace Csharp_MVC_WebSite.Controllers
             //Debug.Assert(false, "this is debug");
             //Trace.Assert(false,"this is trace");
 
-            SqlDbHelper _dbhelper = new SqlDbHelper();
-
-            List<Product> list = new List<Product>();
             string sql = @"select * from product where productno in 
             (SELECT top 5 productNo FROM OrderItems group by productNo order by sum(quantity) Desc)";
-            DataTable dt = await _dbhelper.getDataTableAsync(sql);
 
+            DataTable dt = null;
+           
+            string cacheKey = $"5Products";
+
+            string cacheData = await db.StringGetAsync(cacheKey);
+            if (!string.IsNullOrEmpty(cacheData))
+            {
+                dt = JsonConvert.DeserializeObject<DataTable>(cacheData);
+
+            }
+            else {
+                
+                dt = await _dbhelper.getDataTableAsync(sql);
+                string json = JsonConvert.SerializeObject(dt);
+                await db.StringSetAsync(cacheKey, json);
+            }
+
+            List<Product> list = new List<Product>();
+           
+           
            
             //DataTable dt = _dbhelper.getDataTable(sql, null);
             foreach (DataRow dr in dt.Rows) { 

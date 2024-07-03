@@ -10,11 +10,13 @@ using System.Web.Optimization;
 using System.Web.Routing;
 using Microsoft.AspNet.SignalR;
 using Microsoft.Owin.Builder;
+using StackExchange.Redis;
 
 namespace Csharp_MVC_WebSite
 {
     public class MvcApplication : System.Web.HttpApplication
     {
+        public static ConnectionMultiplexer RedisConnection;
         protected void Application_Start()
         {
             AreaRegistration.RegisterAllAreas();
@@ -41,6 +43,11 @@ namespace Csharp_MVC_WebSite
             GlobalHost.Configuration.KeepAlive = TimeSpan.FromSeconds(10);
             var startup = new Startup();
             startup.Configuration(new AppBuilder());
+
+            //REDIS³]¸m
+            string redisConnectionString = System.Configuration.ConfigurationManager.AppSettings["RedisConnectionString"];
+            RedisConnection = ConnectionMultiplexer.Connect(redisConnectionString);
+
         }
 
         protected void Session_Start(object sender, EventArgs e) {
