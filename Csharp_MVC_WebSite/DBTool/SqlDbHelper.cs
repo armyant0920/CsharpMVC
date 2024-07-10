@@ -28,6 +28,13 @@ namespace Csharp_MVC_WebSite.DBTool
         {
             _connstr = connstr;
         }
+
+        public class SqlParameter
+        {
+            public string Sql { get; set; }
+            public Dictionary<string, string> Parameters { get; set; }
+        }
+
         public async Task<DataTable> getDataTableAsync(string sql)
         {
             using (IDbConnection conn = Connection)
@@ -216,7 +223,7 @@ namespace Csharp_MVC_WebSite.DBTool
             }
         }
 
-        public async Task<int> ExecuteNonQueryAsync(string sql, Dictionary<string, string> dict)
+        public async Task<int> ExecuteNonQueryAsync(string sql, Dictionary<string, object> dict)
         {
             try
             {

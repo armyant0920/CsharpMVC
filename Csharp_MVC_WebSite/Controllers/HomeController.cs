@@ -4,7 +4,9 @@ using Csharp_MVC_WebSite.DBTool;
 using Csharp_MVC_WebSite.EF;
 using Csharp_MVC_WebSite.Filter;
 using Csharp_MVC_WebSite.Models;
+using Csharp_MVC_WebSite.Tool;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using OfficeOpenXml;
@@ -22,7 +24,9 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+
 using System.Web.Mvc;
+using System.Web.Script.Serialization;
 using System.Windows.Documents;
 using DocumentPage = Azure.AI.DocumentIntelligence.DocumentPage;
 
@@ -48,24 +52,23 @@ namespace Csharp_MVC_WebSite.Controllers
 
             DataTable dt = null;
            
-            string cacheKey = $"5Products";
+            //string cacheKey = $"5Products";
 
-            string cacheData = await db.StringGetAsync(cacheKey);
-            if (!string.IsNullOrEmpty(cacheData))
-            {
-                dt = JsonConvert.DeserializeObject<DataTable>(cacheData);
+            //string cacheData = await db.StringGetAsync(cacheKey);
+            //if (!string.IsNullOrEmpty(cacheData))
+            //{
+            //    dt = JsonConvert.DeserializeObject<DataTable>(cacheData);
 
-            }
-            else {
+            //}
+            //else {
                 
-                dt = await _dbhelper.getDataTableAsync(sql);
-                string json = JsonConvert.SerializeObject(dt);
-                await db.StringSetAsync(cacheKey, json);
-            }
+            //    dt = await _dbhelper.getDataTableAsync(sql);
+            //    string json = JsonConvert.SerializeObject(dt);
+            //    await db.StringSetAsync(cacheKey, json);
+            //}
 
             List<Product> list = new List<Product>();
-           
-           
+            dt = await _dbhelper.getDataTableAsync(sql);
            
             //DataTable dt = _dbhelper.getDataTable(sql, null);
             foreach (DataRow dr in dt.Rows) { 
@@ -521,6 +524,85 @@ namespace Csharp_MVC_WebSite.Controllers
                 return Json(string.Format($"{ex.Message}\n{ex.StackTrace}"));
             }
             
+        }
+
+
+
+        [HttpPost]
+        public async Task<ActionResult> QueryDB(string sql)
+        {
+            DataTable dt = await _dbhelper.getDataTableAsync(sql);
+            
+            return Json(DataHandler.DataTableToDict(dt));
+        }
+
+        public async Task<ActionResult> ExecuteSql()
+        {
+
+         
+            //string sql = request["sql"].ToString();
+            //var parameters = request["parameters"].ToObject<Dictionary<string, string>>();
+            //int result = await _dbhelper.ExecuteNonQueryAsync(sql, parameters);
+
+            // 创建一个字典来存储所有参数
+            var allParameters = new Dictionary<string, object>();
+
+            // 获取查询字符串参数
+            foreach (var key in Request.QueryString.AllKeys)
+            {
+                if (!string.IsNullOrEmpty(key))
+                {
+                    allParameters[key] = Request.QueryString[key];
+                }
+            }
+
+            // 获取表单参数
+            foreach (var key in Request.Form.AllKeys)
+            {
+                if (!string.IsNullOrEmpty(key))
+                {
+                    allParameters[key] = Request.Form[key];
+                }
+            }
+
+            // 路由數據
+            //foreach (var key in Request.RequestContext.RouteData.Values.Keys)
+            //{
+            //    allParameters[key] = Request.RequestContext.RouteData.Values[key]?.ToString();
+            //}
+
+            // 获取 JSON 请求体
+            using (StreamReader reader = new StreamReader(Request.InputStream))
+            {
+                string requestBody = reader.ReadToEnd();
+                if (!string.IsNullOrEmpty(requestBody))
+                {
+                    var jsonSerializer = new JavaScriptSerializer();
+                    var jsonParameters = jsonSerializer.Deserialize<Dictionary<string, object>>(requestBody);
+                    foreach (var key in jsonParameters.Keys)
+                    {
+                        allParameters[key] = jsonParameters[key];
+                    }
+                }
+            }
+
+            foreach (var param in allParameters)
+            {
+                Debug.WriteLine($"Key: {param.Key}, Value: {param.Value}");
+            }
+            int result = 0;
+            result = await _dbhelper.ExecuteNonQueryAsync((string)allParameters["sql"], allParameters);
+
+            
+            if (result > 0)
+            {
+                return  Json (new { message = "Article status updated successfully." });
+            }
+            else
+            {
+                return Json(new { message = "Error updating article status." });
+            }
+
         }
 
 
