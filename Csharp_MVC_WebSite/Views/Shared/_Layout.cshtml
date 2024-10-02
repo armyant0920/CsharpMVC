@@ -15,10 +15,13 @@
     <link rel="stylesheet" type="text/css" href="~/Custom/CSS/Common.css" />
     <script src="~/scripts/jquery.signalr-2.4.3.min.js"></script>
     <script src="~/signalr/hubs"></script>
- 
-
+    @*引入bootstrap*@
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    @*<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />*@
 </head>
 <body>
+    @*<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>*@
     @*<script>
             @{
                 //var account = HttpContext.Current.User.Identity.Name;
@@ -136,8 +139,8 @@
 
 
     }
-
-
+    @*引入bootstrap*@
+    <script src="~/Scripts/bootstrap.min.js"></script>
     <script>
         $(function () {
             var chat = $.connection.chatHub;
@@ -147,7 +150,7 @@
                 //var encodedName = $('<div />').text(name).html();
                 //var encodedMessage = $('<div />').text(chat_message).html();
 
-                $('#messages').append('<li><strong>' + name + '</strong>: ' + message+ '</li>');
+                $('#messages').append('<li><strong>' + name + '</strong>: ' + message + '</li>');
             };
 
             $.connection.hub.start().done(function () {
@@ -161,7 +164,7 @@
             $('#sendButton').click(function () {
                 // 发送消息给服务器
                 var text = $('#chat_message').val();
-                console.log('textt='+text);
+                console.log('textt=' + text);
 
                 chat.server.sendMessage($('#name').val(), $('#chat_message').val());
                 $('#chat_message').val('').focus();

@@ -11,12 +11,19 @@ using System.Web.Routing;
 using Microsoft.AspNet.SignalR;
 using Microsoft.Owin.Builder;
 using StackExchange.Redis;
+using System.Runtime.CompilerServices;
+using System.Timers;
+using Timer = System.Timers.Timer;
+using System.IO;
+using WebGrease.Activities;
+using System.Diagnostics;
 
 namespace Csharp_MVC_WebSite
 {
     public class MvcApplication : System.Web.HttpApplication
     {
         public static ConnectionMultiplexer RedisConnection;
+        public static bool isRedisOn=false;
         protected void Application_Start()
         {
             AreaRegistration.RegisterAllAreas();
@@ -45,8 +52,47 @@ namespace Csharp_MVC_WebSite
             startup.Configuration(new AppBuilder());
 
             //REDIS設置
-            string redisConnectionString = System.Configuration.ConfigurationManager.AppSettings["RedisConnectionString"];
-            RedisConnection = ConnectionMultiplexer.Connect(redisConnectionString);
+            try 
+            {
+                string redisConnectionString = System.Configuration.ConfigurationManager.AppSettings["RedisConnectionString"];
+                RedisConnection = ConnectionMultiplexer.Connect(redisConnectionString);
+                isRedisOn = true;
+                
+            }
+            catch (Exception ex)
+            {
+                isRedisOn=false;
+                Debug.WriteLine(string.Format($"Redis服務未啟用:{ex.ToString()}"));
+            }
+
+            //SetTask();
+
+        }
+
+
+        private void SetTask() {
+            Timer timer = new Timer(10 * 1000);
+
+            timer.Elapsed += new ElapsedEventHandler(Recoring);
+            timer.AutoReset = true;
+            timer.Start();
+        
+        }
+
+        private void Recoring(object sender,ElapsedEventArgs e)
+        {
+            string DIR = @"C:\debug";
+
+            if (!Directory.Exists(DIR)) 
+            {
+                Directory.CreateDirectory(DIR);
+            }
+
+            string msg = string.Format($"recording time:{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}");
+
+            string FileName = "Record.log";
+
+            File.AppendAllText(Path.Combine(DIR, FileName) , msg);
 
         }
 

@@ -5,8 +5,10 @@ using Csharp_MVC_WebSite.EF;
 using Csharp_MVC_WebSite.Filter;
 using Csharp_MVC_WebSite.Models;
 using Csharp_MVC_WebSite.Tool;
+using Google.Apis.Auth;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using NPOI.POIFS.Crypt.Dsig;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 using OfficeOpenXml;
@@ -21,6 +23,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Reflection;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
@@ -28,6 +31,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.Script.Serialization;
 using System.Windows.Documents;
+using static System.Net.Mime.MediaTypeNames;
 using DocumentPage = Azure.AI.DocumentIntelligence.DocumentPage;
 
 namespace Csharp_MVC_WebSite.Controllers
@@ -36,7 +40,16 @@ namespace Csharp_MVC_WebSite.Controllers
     public class HomeController : Controller
     {
         SqlDbHelper _dbhelper = new SqlDbHelper();
-        IDatabase db = MvcApplication.RedisConnection.GetDatabase();
+
+        IDatabase db;
+
+        public HomeController() {
+            if (MvcApplication.isRedisOn) 
+            {
+              db  = MvcApplication.RedisConnection.GetDatabase();
+            }
+            
+        }
         public async Task<ActionResult> Index()
         {
             //Trace.WriteLine("this is trace");
@@ -536,6 +549,83 @@ namespace Csharp_MVC_WebSite.Controllers
             return Json(DataHandler.DataTableToDict(dt));
         }
 
+        [HttpPost]
+        public ActionResult GetReceiptInfo() {
+
+            try 
+            {
+                // 创建一个字典来存储所有参数
+                var allParameters = new Dictionary<string, object>();
+
+                // 获取查询字符串参数
+                foreach (var key in Request.QueryString.AllKeys)
+                {
+                    if (!string.IsNullOrEmpty(key))
+                    {
+                        allParameters[key] = Request.QueryString[key];
+                    }
+                }
+
+                // 获取表单参数
+                foreach (var key in Request.Form.AllKeys)
+                {
+                    if (!string.IsNullOrEmpty(key))
+                    {
+                        allParameters[key] = Request.Form[key];
+                    }
+                }
+
+                // 获取 JSON 请求体
+                using (StreamReader reader = new StreamReader(Request.InputStream))
+                {
+                    string requestBody = reader.ReadToEnd();
+                    if (!string.IsNullOrEmpty(requestBody))
+                    {
+                        var jsonSerializer = new JavaScriptSerializer();
+                        var jsonParameters = jsonSerializer.Deserialize<Dictionary<string, object>>(requestBody);
+                        foreach (var key in jsonParameters.Keys)
+                        {
+                            allParameters[key] = jsonParameters[key];
+                        }
+                    }
+                }
+
+                foreach (var param in allParameters)
+                {
+                    Debug.WriteLine($"Key: {param.Key}, Value: {param.Value}");
+                }
+
+                string tempPath = AppDomain.CurrentDomain.BaseDirectory;
+                //string tempPath = Path.GetTempPath();
+                string dir = Path.Combine(tempPath, "LOG");
+                if (!Directory.Exists(dir))
+                {
+                    Directory.CreateDirectory(dir);
+                }
+
+                string tempFileName = string.Format(Guid.NewGuid().ToString() + ".log");
+
+                //tempFileName = Path.ChangeExtension(tempFileName, "log");
+
+                //System.IO.File.WriteAllText(tempFileName,allParameters.ToString());
+                var serializer = new JavaScriptSerializer();
+                string jsonString = serializer.Serialize(allParameters);
+                
+                System.IO.File.WriteAllText(Path.Combine(dir, tempFileName), jsonString);
+
+
+                return Json(allParameters);
+            }
+            catch(Exception ex) 
+            {
+                Console.WriteLine(ex.Message);
+            
+            }
+
+            return null;
+
+        }
+
         public async Task<ActionResult> ExecuteSql()
         {
 
@@ -605,6 +695,25 @@ namespace Csharp_MVC_WebSite.Controllers
 
         }
 
+        [HttpPost]
+
+        public async Task<ActionResult> GoogleLogin(string credential)
+        {
+            try
+            {
+                var payload = await GoogleJsonWebSignature.ValidateAsync(credential);
+                // payload 包含用户的 Google 账号信息，如 email, name 等
+                // 在这里处理登录逻辑，例如创建或更新用户会话
+
+                return RedirectToAction("Index", "Home");
+            }
+            catch (Exception ex)
+            {
+                // 处理异常
+                ViewBag.ErrorMessage = ex.Message;
+                return RedirectToAction("Login", "Home");
+            }
+        }
 
 
     }
