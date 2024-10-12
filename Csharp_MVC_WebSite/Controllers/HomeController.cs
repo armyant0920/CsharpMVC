@@ -127,17 +127,107 @@ namespace Csharp_MVC_WebSite.Controllers
         }
         [HttpPost]
         public ActionResult UploadExcel(HttpPostedFileBase file) {
-            try {
+            try 
+            {
                 //List<SomeClass> list = ExcelConvertToList<SomeClass>(file);
-                List<SomeClass> list = NPOIConvert<SomeClass>(file);
+                //List<SomeClass> list = NPOIConvert<SomeClass>(file);
+                DataTable dataTable = null;
+                if (file == null  || file.ContentLength <= 0) 
+                { 
+                    throw new NullReferenceException("file is empty");
+                }
 
-                return new HttpStatusCodeResult(HttpStatusCode.OK, "File uploaded successfully.");
+          
+                using (var stream = file.InputStream)
+                {
+                    // 調用新的方法進行轉換
+                    dataTable= ConvertStreamToDataTable(stream);
+                }
+
+                var table = new TagBuilder("table");
+                var header = new TagBuilder("tr");
+                foreach (DataColumn col in dataTable.Columns)
+                {
+                    var headerCell = new TagBuilder("th")
+                    {
+                        InnerHtml = col.ColumnName
+                    };
+                    header.InnerHtml += headerCell.ToString();
+                }
+                foreach (DataRow dr in dataTable.Rows)
+                {
+                    var row = new TagBuilder("tr");
+                    foreach (var col in dr.ItemArray)
+                    {
+                        var cell = new TagBuilder("td")
+                        {
+                            InnerHtml = col.ToString()
+                        };
+                        row.InnerHtml += cell.ToString();
+                    }
+                    table.InnerHtml += row.ToString();
+                }
+                var htmlString= MvcHtmlString.Create(table.ToString());
+                return Content(htmlString.ToString(), "text/html");
+                
+
+                //return new HttpStatusCodeResult(HttpStatusCode.OK, "File uploaded successfully.");
             } 
             catch(Exception ex) {
                 return new HttpStatusCodeResult(HttpStatusCode.InternalServerError, "Error: " + ex.Message);
             }
 
          
+        }
+
+        
+        public DataTable ConvertStreamToDataTable(Stream stream)
+        {
+            DataTable dataTable = new DataTable();  
+            try 
+            {
+                // 使用NPOI來讀取Excel
+                IWorkbook workbook = new XSSFWorkbook(stream);
+                ISheet sheet = workbook.GetSheetAt(0);
+
+                // 獲取首行作為表頭
+                IRow headerRow = sheet.GetRow(0);
+                int cellCount = headerRow.LastCellNum;
+
+                // 將表頭添加為DataTable的列
+                for (int i = 0; i < cellCount; i++)
+                {
+                    string columnName = headerRow.GetCell(i).ToString();
+                    dataTable.Columns.Add(columnName);
+                }
+
+                // 迭代每一行並將數據添加到DataTable中
+                for (int i = sheet.FirstRowNum + 1; i <= sheet.LastRowNum; i++)
+                {
+                    IRow row = sheet.GetRow(i);
+
+                    // 忽略空行
+                    if (row == null || row.Cells.All(cell => cell.CellType == CellType.Blank))
+                        continue;
+
+                    DataRow dataRow = dataTable.NewRow();
+                    for (int j = row.FirstCellNum; j < cellCount; j++)
+                    {
+                        if (row.GetCell(j) != null)
+                        {
+                            dataRow[j] = row.GetCell(j).ToString();
+                        }
+                    }
+                    dataTable.Rows.Add(dataRow);
+                }
+
+                
+            }
+            catch(Exception ex) 
+            { 
+                Console.WriteLine(ex.Message);
+            }
+            return dataTable;
         }
         /// <summary>
         /// 如果不透過套件,二進位資料直接讀取會變成無法解析的亂碼
