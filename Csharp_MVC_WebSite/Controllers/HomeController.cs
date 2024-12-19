@@ -43,6 +43,8 @@ namespace Csharp_MVC_WebSite.Controllers
 
         IDatabase db;
 
+        public static string MY_MSG = string.Empty;
+
         public HomeController() {
             if (MvcApplication.isRedisOn) 
             {
@@ -803,6 +805,29 @@ namespace Csharp_MVC_WebSite.Controllers
                 ViewBag.ErrorMessage = ex.Message;
                 return RedirectToAction("Login", "Home");
             }
+        }
+
+        [HttpPost]
+        public ActionResult ReceiveMessage() {
+            string jsonString = string.Empty;
+            string msg  = string.Empty;
+            using (var reader = new StreamReader(Request.InputStream))
+            {
+                jsonString = reader.ReadToEnd();
+            }
+
+            var jsonData = JObject.Parse(jsonString);
+            MY_MSG = string.Empty;
+            foreach (var item in jsonData) {
+                msg += $"key:{item.Key} value:{item.Value}\n";
+            }
+            MY_MSG = msg;
+       
+            return Json(msg);
+        }
+
+        public ActionResult ShowMsg() {
+            return Json(MY_MSG,JsonRequestBehavior.AllowGet);
         }
 
 

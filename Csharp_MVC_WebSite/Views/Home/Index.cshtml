@@ -35,23 +35,26 @@
 
     <div>
         @Html.ActionLink("test", "Test", "Home", new { area = "" }, new { @class = "nav-link" })
+
+        @*@Html.ActionLink("TapPay", "TapPay", "Payment", new { area = "" }, new { @class = "nav-link" })*@
+
         <div id="message"></div>
         <button id="uploadButton">Upload</button>
 
         <input type="file" id="file" />
         @*@using (Html.BeginForm("UploadExcel", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
-            {
-                @Html.AntiForgeryToken()
+        {
+            @Html.AntiForgeryToken()
 
-                <div class="form-group">
-                    <label for="file">Choose Excel File</label>
-                    <input type="file" name="file" id="file" />
-                </div>
+            <div class="form-group">
+                <label for="file">Choose Excel File</label>
+                <input type="file" name="file" id="file" />
+            </div>
 
-                <button type="submit" class="btn btn-primary">Upload</button>
+            <button type="submit" class="btn btn-primary">Upload</button>
 
 
-                <div>@ViewBag.Message</div>*@
+            <div>@ViewBag.Message</div>*@
 
     </div>
 
@@ -336,11 +339,11 @@
                 <!-- 左右切換按鈕 -->
                 <a class="carousel-control-prev" href="#myCarousel" role="button" data-bs-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">上一張</span>
+                    <span >上一張</span>
                 </a>
                 <a class="carousel-control-next" href="#myCarousel" role="button" data-bs-slide="next">
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">下一張</span>
+                    <span >下一張</span>
                 </a>
             </div>
             <!-- Carousel 結束 -->

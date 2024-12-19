@@ -4,6 +4,18 @@
     ViewBag.Title = "Index";
 }
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+@*add datatables*@
+<link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.css" />
+
+
+
+<script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+@*<script src="https://code.jquery.com/jquery-3.7.1.js"></script>*@
+
+
 <h2>Index</h2>
 
 <p>
@@ -11,53 +23,58 @@
 
 </p>
 
-<table class="table">
-    @Html.DropDownList("DDL", Enumerable.Empty<SelectListItem>(), "select One", new {size=10,maxlength=10,id="MYDDL"})
+@*cell-border hover order-column row-border stripe*@
+<table id="example" class="table table-striped">
+    table table-striped
+    @Html.DropDownList("DDL", Enumerable.Empty<SelectListItem>(), "select One", new { size = 10, maxlength = 10, id = "MYDDL" })
 
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.brandno)
 
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.brandno)
-
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.brandname)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.producttype)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.productname)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.productseries)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.productcategory)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.skintype)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.productprice)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.imagepath)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.identify)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.productstatus)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.status)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.stock)
-        </th>
-        <th></th>
-    </tr>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.brandname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.producttype)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.productname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.productseries)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.productcategory)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.skintype)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.productprice)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.imagepath)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.identify)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.productstatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.stock)
+            </th>
+            <th>
+                編輯
+            </th>
+        </tr>
+    </thead>
 
     @foreach (var item in Model)
     {
@@ -90,7 +107,7 @@
             <td>
                 @*@Html.DisplayFor(modelItem => item.imagepath)*@
                 <img src="@Url.Action("GetImage","Image",new {id=item.imagepath})" alt="product pic" style="width:auto;max-width:80px;height:auto;max-height:80px" />
-                <a href="#">delete</a>
+                @*<a href="#">delete</a>*@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.identify)
@@ -127,7 +144,10 @@
     //});
 
     $(document).ready(function () {
-
+        //init datatables
+        new DataTable('#example', {
+            stateSave: true
+        });
 
         $("#MYDDL").on('click', function () {
             console.log("ddl click?");
@@ -154,7 +174,7 @@
         });
 
         $("#MYDDL").on('mousedown', 'option', function (event) {
- 
+
             event.stopPropagation(); // 阻止事件冒泡
             console.log('Option clicked: ' + $(this).text());
 
@@ -162,4 +182,4 @@
         });
     });
 
-    </script>
+</script>
