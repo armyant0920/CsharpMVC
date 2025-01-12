@@ -42,6 +42,11 @@
         <button id="uploadButton">Upload</button>
 
         <input type="file" id="file" />
+
+        <hr>
+        <label>Test For Download</label>
+        <button id="btn_download">download</button>
+
         @*@using (Html.BeginForm("UploadExcel", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
         {
             @Html.AntiForgeryToken()
@@ -156,7 +161,7 @@
                         這是卡片表頭
                     </div>
                     <div class="card-body">
-                        <img src="~/Content/noImage.jpg" class="card-img-top">
+                        <img src="~/Content/demoPic/76618.jpg" class="card-img-top">
                         <p class="card-text">
                             這是卡片內容說明文字!@@#$$QWETYSSH
                         </p>
@@ -174,7 +179,7 @@
                         這是卡片表頭
                     </div>
                     <div class="card-body">
-                        <img src="~/Content/noImage.jpg" class="card-img-top">
+                        <img src="~/Content/demoPic/gura.jpg" class="card-img-top">
                         <p class="card-text">
                             這是卡片內容說明文字!@@#$$QWETYSSH
                         </p>
@@ -192,7 +197,7 @@
                         這是卡片表頭
                     </div>
                     <div class="card-body">
-                        <img src="~/Content/noImage.jpg" class="card-img-top">
+                        <img src="~/Content/demoPic/Mori.jpg" class="card-img-top">
                         <p class="card-text">
                             這是卡片內容說明文字!@@#$$QWETYSSH
                         </p>
@@ -210,7 +215,7 @@
                         這是卡片表頭
                     </div>
                     <div class="card-body">
-                        <img src="~/Content/noImage.jpg" class="card-img-top">
+                        <img src="~/Content/demoPic/R.jpg" class="card-img-top">
                         <p class="card-text">
                             這是卡片內容說明文字!@@#$$QWETYSSH
                         </p>
@@ -228,7 +233,7 @@
                         這是卡片表頭
                     </div>
                     <div class="card-body">
-                        <img src="~/Content/noImage.jpg" class="card-img-top">
+                        <img src="~/Content/demoPic/76618.jpg" class="card-img-top">
                         <p class="card-text">
                             這是卡片內容說明文字!@@#$$QWETYSSH
                         </p>
@@ -246,7 +251,7 @@
                         這是卡片表頭
                     </div>
                     <div class="card-body">
-                        <img src="~/Content/noImage.jpg" class="card-img-top">
+                        <img src="~/Content/demoPic/gura.jpg" class="card-img-top">
                         <p class="card-text">
                             這是卡片內容說明文字!@@#$$QWETYSSH
                         </p>
@@ -264,7 +269,7 @@
                         這是卡片表頭
                     </div>
                     <div class="card-body">
-                        <img src="~/Content/noImage.jpg" class="card-img-top">
+                        <img src="~/Content/demoPic/Mori.jpg" class="card-img-top">
                         <p class="card-text">
                             這是卡片內容說明文字!@@#$$QWETYSSH
                         </p>
@@ -408,6 +413,34 @@
             interval: 2000, // 2 秒切換一次
             wrap: true,     // 啟用無限循環
             pause: 'hover'  // 當滑鼠移至 Carousel 時暫停播放
+        });
+
+        $('#btn_download').click(function () {
+            $.ajax({
+                url: '@Url.Action("DownloadExcel", "Home")',
+                type: 'POST',
+                xhrFields: {
+                    responseType: 'blob' // 設置回傳資料為 Blob 格式
+                },
+
+                success: function (data, status, xhr) {
+                    let contentDisposition = xhr.getResponseHeader('Content-Disposition');
+                    let defaultFileName = 'test.xlsx';
+
+                    // 建立 Blob 並觸發下載
+                    const blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                    const url = window.URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = defaultFileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                },
+                error: function (xhr, status, error) {
+                    alert("Error: " + error);
+                }
+            });
         });
 
         $('#uploadButton').click(function () {

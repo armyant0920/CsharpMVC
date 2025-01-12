@@ -127,6 +127,30 @@ namespace Csharp_MVC_WebSite.Controllers
             Session["lang"] = lang;
             return RedirectToAction("Index","Home",new  {language=lang });
         }
+
+        [HttpPost]
+        public ActionResult DownloadExcel() {
+            try 
+            {
+                string dirPath = Server.MapPath("~/Uploads/");
+                string filePath = Path.Combine(dirPath, "Export2.xlsx");
+                if (!System.IO.File.Exists(filePath))
+                {
+                    return new HttpStatusCodeResult(HttpStatusCode.NotFound, "File Not Found");
+                }
+
+                byte[] fileBytes = System.IO.File.ReadAllBytes(filePath);
+
+                // 回傳檔案
+                return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            }
+            catch (Exception ex) 
+            {
+                return new HttpStatusCodeResult(500, "Error: " + ex.Message);
+            }
+
+        }
+
         [HttpPost]
         public ActionResult UploadExcel(HttpPostedFileBase file) {
             try 
