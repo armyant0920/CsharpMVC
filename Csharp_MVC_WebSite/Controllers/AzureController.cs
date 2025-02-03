@@ -144,5 +144,12 @@ namespace Csharp_MVC_WebSite.Controllers
             return result;
 
         }
+
+        public async Task<JsonResult> myTest() {
+
+            //sleep for 5 sec 
+            await Task.Delay(5000);
+            return Json(new { message = "ok" },JsonRequestBehavior.AllowGet);
+        }
     }
 }
