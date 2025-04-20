@@ -1,5 +1,6 @@
 ﻿using Azure;
 using Azure.AI.DocumentIntelligence;
+using Csharp_MVC_WebSite.CacheTool;
 using Csharp_MVC_WebSite.DBTool;
 using Csharp_MVC_WebSite.EF;
 using Csharp_MVC_WebSite.Filter;
@@ -52,6 +53,7 @@ namespace Csharp_MVC_WebSite.Controllers
             }
             
         }
+        [Cached(DurationSeconds = 240,SlidingSeconds =120, Prefix = "HomeIndex")]
         public async Task<ActionResult> Index()
         {
             //Trace.WriteLine("this is trace");
