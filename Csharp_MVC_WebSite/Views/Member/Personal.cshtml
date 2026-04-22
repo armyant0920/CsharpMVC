@@ -18,7 +18,7 @@
         <dl class="dl-horizontal">
 
             <p>
-                <img src="@Url.Action("GetImage","Image",new {id=Model.Member.iconid})" alt="show usericon" class="user-icon">
+                <img src="~/Content/noImage.jpg" alt="show usericon" class="user-icon">
                 <br />
                 @Html.LabelFor(model => Model.Member.memberid): @Model.Member.memberid<br />
                 @Html.LabelFor(model => Model.Member.account) : @Model.Member.account<br />

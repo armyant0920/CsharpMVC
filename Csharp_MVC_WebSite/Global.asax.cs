@@ -11,11 +11,6 @@ using System.Web.Routing;
 using Microsoft.AspNet.SignalR;
 using Microsoft.Owin.Builder;
 using StackExchange.Redis;
-using System.Runtime.CompilerServices;
-using System.Timers;
-using Timer = System.Timers.Timer;
-using System.IO;
-using WebGrease.Activities;
 using System.Diagnostics;
 
 namespace Csharp_MVC_WebSite
@@ -31,27 +26,27 @@ namespace Csharp_MVC_WebSite
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
        
-            //DeviceService.StartCheck();
-            // °t¸mSignalR¸ô¥Ñ
+            var _ = DeviceService.StartCheck();
+            // ï¿½tï¿½mSignalRï¿½ï¿½ï¿½ï¿½
             //RouteTable.Routes.MapRoute(
             //    name: "Default",
             //    url: "{controller}/{action}/{id}",
             //    defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }
             //);
 
-            // Long Polling ³Ìªø³s±µ®É¶¡¡A¹w³]¬° 110 ¬í¡C®É¶¡¨ì±N­«·sµo°_³sµ² (Reconnect Event)
+            // Long Polling ï¿½Ìªï¿½ï¿½sï¿½ï¿½ï¿½É¶ï¿½ï¿½Aï¿½wï¿½]ï¿½ï¿½ 110 ï¿½ï¿½ï¿½Cï¿½É¶ï¿½ï¿½ï¿½Nï¿½ï¿½ï¿½sï¿½oï¿½_ï¿½sï¿½ï¿½ (Reconnect Event)
             GlobalHost.Configuration.ConnectionTimeout = TimeSpan.FromSeconds(110);
 
-            // ¥¢¥h³s½u³Ì¦hµ¥«Ý®É¶¡¡A¹w³]¬° 30 ¬í¡A¶W¹L¸Ó®É¶¡±N¤¤Â_³sµ² (Disconnected Event)
+            // ï¿½ï¿½ï¿½hï¿½sï¿½uï¿½Ì¦hï¿½ï¿½ï¿½Ý®É¶ï¿½ï¿½Aï¿½wï¿½]ï¿½ï¿½ 30 ï¿½ï¿½ï¿½Aï¿½Wï¿½Lï¿½Ó®É¶ï¿½ï¿½Nï¿½ï¿½ï¿½_ï¿½sï¿½ï¿½ (Disconnected Event)
             GlobalHost.Configuration.DisconnectTimeout = TimeSpan.FromSeconds(30);
 
-            // ­Y¤£¬O¨Ï¥Î Long Polling ³s½u¡ASignalR ±N¨C¹j 10 ¬í (¹w³]) µo°_ keepalive «Ê¥]¨Ó½T»{³s½uª¬ºA
-            // ³o­Ó¼Æ­È¤£¥i¶W¹L DisconnectTimeout ªº 1/3 
+            // ï¿½Yï¿½ï¿½ï¿½Oï¿½Ï¥ï¿½ Long Polling ï¿½sï¿½uï¿½ASignalR ï¿½Nï¿½Cï¿½j 10 ï¿½ï¿½ (ï¿½wï¿½]) ï¿½oï¿½_ keepalive ï¿½Ê¥]ï¿½Ó½Tï¿½{ï¿½sï¿½uï¿½ï¿½ï¿½A
+            // ï¿½oï¿½Ó¼Æ­È¤ï¿½ï¿½iï¿½Wï¿½L DisconnectTimeout ï¿½ï¿½ 1/3 
             GlobalHost.Configuration.KeepAlive = TimeSpan.FromSeconds(10);
             var startup = new Startup();
             startup.Configuration(new AppBuilder());
 
-            //REDIS³]¸m
+            //REDISï¿½]ï¿½m
             try 
             {
                 string redisConnectionString = System.Configuration.ConfigurationManager.AppSettings["RedisConnectionString"];
@@ -62,37 +57,8 @@ namespace Csharp_MVC_WebSite
             catch (Exception ex)
             {
                 isRedisOn=false;
-                Debug.WriteLine(string.Format($"RedisªA°È¥¼±Ò¥Î:{ex.ToString()}"));
+                Debug.WriteLine(string.Format($"Redisï¿½Aï¿½È¥ï¿½ï¿½Ò¥ï¿½:{ex.ToString()}"));
             }
-
-            //SetTask();
-
-        }
-
-
-        private void SetTask() {
-            Timer timer = new Timer(10 * 1000);
-
-            timer.Elapsed += new ElapsedEventHandler(Recoring);
-            timer.AutoReset = true;
-            timer.Start();
-        
-        }
-
-        private void Recoring(object sender,ElapsedEventArgs e)
-        {
-            string DIR = @"C:\debug";
-
-            if (!Directory.Exists(DIR)) 
-            {
-                Directory.CreateDirectory(DIR);
-            }
-
-            string msg = string.Format($"recording time:{DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")}");
-
-            string FileName = "Record.log";
-
-            File.AppendAllText(Path.Combine(DIR, FileName) , msg);
 
         }
 
@@ -103,7 +69,7 @@ namespace Csharp_MVC_WebSite
             
         }
 
-        //³]©w¦h°ê»y¨¥
+        //ï¿½]ï¿½wï¿½hï¿½ï¿½yï¿½ï¿½
         protected void Application_AcquireRequestState(Object sender, EventArgs e)
         {
             HttpContext context = HttpContext.Current;

@@ -27,7 +27,7 @@
 <p>
     @foreach (var member in Model)
     {
-        <img src="@Url.Action("GetImage","Image",new {id=member.iconid})"alt="show usericon" class="user-icon">
+        <img src="~/Content/noImage.jpg" alt="show usericon" class="user-icon">
         <label>會員ID:</label>@member.memberid <br />
         <label>會員帳號:</label>@member.account <br />
         <label>會員姓名:</label>@member.name <br />

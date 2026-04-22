@@ -46,28 +46,8 @@
                 <ul class="navbar-nav flex-grow-1">
                     <li>@Html.ActionLink("首頁", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
                     <li>@Html.ActionLink("關於", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("連絡人", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-
-                    <li>@Html.ActionLink("會員", "Details", "Member", new { area = "" }, new { @class = "nav-link" })</li>
-
-                    <li>@Html.ActionLink("產品", "Index", "Products", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("IOT", "Index", "devices", new { area = "" }, new { @class = "nav-link" })</li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <label id="lblMenuLanguage">Language</label>
-                            @*@Resources.Content.lblMenuLanguage*@
-                        </a>
-                        @*<div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <a class="dropdown-item" href="~/Home/ChangeLanguage?lang=en">English</a>
-                                <a class="dropdown-item" href="~/Home/ChangeLanguage?lang=zh-TW">繁體中文</a>
-                                <a class="dropdown-item" href="~/Home/ChangeLanguage?lang=zh-CN">简体中文</a>
-
-                            </div>*@
-                    </li>
-                    <li><a href="~/Home/ChangeLanguage?lang=en">English</a>    </li>
-                    <li><a href="~/Home/ChangeLanguage?lang=zh-TW">繁體中文</a></li>
-                    <li><a href="~/Home/ChangeLanguage?lang=zh-CN">简体中文</a></li>
+                    <li>@Html.ActionLink("IoT 設備", "Index", "devices", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("會員管理", "Details", "Member", new { area = "" }, new { @class = "nav-link" })</li>
 
                 </ul>
                 <div>
@@ -121,56 +101,10 @@
             <p>&copy; @DateTime.Now.Year - 我的 ASP.NET 應用程式</p>
         </footer>
     </div>
-    <div>
-        <input type="text" id="name" placeholder="Enter your name" />
-        <input type="text" id="chat_message" placeholder="Enter your message" />
-        <input type="button" id="sendButton" value="Send" />
-    </div>
-    <ul id="messages"></ul>
-
-
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
-
-    @if (Session["enter"] != null && (bool)Session["enter"])
-    {
-
-
-
-
-    }
     @*引入bootstrap*@
     <script src="~/Scripts/bootstrap.min.js"></script>
-    <script>
-        $(function () {
-            var chat = $.connection.chatHub;
-
-            chat.client.broadcastMessage = function (name, message) {
-                // 在页面上显示消息
-                //var encodedName = $('<div />').text(name).html();
-                //var encodedMessage = $('<div />').text(chat_message).html();
-
-                $('#messages').append('<li><strong>' + name + '</strong>: ' + message + '</li>');
-            };
-
-            $.connection.hub.start().done(function () {
-                // 客户端连接成功后执行的操作
-                $('#sendMessage').click(function () {
-                    chat.server.send($('#userName').val(), $('#chat_message').val());
-                    $('#chat_message').val('').focus();
-                });
-            });
-
-            $('#sendButton').click(function () {
-                // 发送消息给服务器
-                var text = $('#chat_message').val();
-                console.log('textt=' + text);
-
-                chat.server.sendMessage($('#name').val(), $('#chat_message').val());
-                $('#chat_message').val('').focus();
-            });
-        });
-    </script>
 
 </body>
 </html>

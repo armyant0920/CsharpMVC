@@ -365,17 +365,10 @@
     <Compile Include="Auth\MyAuth.cs" />
     <Compile Include="CacheTool\CachedAttribute.cs" />
     <Compile Include="CacheTool\CachedJsonAttribute.cs" />
-    <Compile Include="Controllers\AdminController.cs" />
-    <Compile Include="Controllers\AzureController.cs" />
-    <Compile Include="Controllers\commentsController.cs" />
     <Compile Include="Controllers\devicesController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
-    <Compile Include="Controllers\ImageController.cs" />
     <Compile Include="Controllers\IOTController.cs" />
     <Compile Include="Controllers\MemberController.cs" />
-    <Compile Include="Controllers\OrderController.cs" />
-    <Compile Include="Controllers\PaymentController.cs" />
-    <Compile Include="Controllers\ProductsController.cs" />
     <Compile Include="DBTool\ControllerHelper.cs" />
     <Compile Include="DBTool\ExcelHelper.cs" />
     <Compile Include="DBTool\SqlDbHelper.cs" />
@@ -470,7 +463,6 @@
     <Compile Include="Models\ViewModel\PersonalVM.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Service\DeviceService.cs" />
-    <Compile Include="Service\ImageService.cs" />
     <Compile Include="Service\MemberService.cs" />
     <Compile Include="SignalR\ChatHub.cs" />
     <Compile Include="Startup.cs" />
@@ -584,30 +576,16 @@
     <Content Include="Views\Member\MemmberEdit.cshtml" />
     <Content Include="Views\Member\Details.cshtml" />
     <Content Include="Views\Member\Login.cshtml" />
-    <Content Include="Views\Products\Create.cshtml" />
-    <Content Include="Views\Products\Delete.cshtml" />
-    <Content Include="Views\Products\Details.cshtml" />
-    <Content Include="Views\Products\Edit.cshtml" />
-    <Content Include="Views\Products\Index.cshtml" />
     <Content Include="Views\Custom\_LayoutPage1.cshtml" />
-    <Content Include="Views\Products\ProductList.cshtml" />
     <Content Include="Views\Custom\ViewPage1.cshtml" />
     <Content Include="Views\Custom\ViewPage2.cshtml" />
-    <Content Include="Views\Products\Empty.cshtml" />
     <Content Include="Views\IOT\Devices.cshtml" />
-    <Content Include="Views\comments\Create.cshtml" />
-    <Content Include="Views\comments\Delete.cshtml" />
-    <Content Include="Views\comments\Details.cshtml" />
-    <Content Include="Views\comments\Edit.cshtml" />
-    <Content Include="Views\comments\Index.cshtml" />
     <Content Include="Views\devices\Create.cshtml" />
     <Content Include="Views\devices\Delete.cshtml" />
     <Content Include="Views\devices\Details.cshtml" />
     <Content Include="Views\devices\Edit.cshtml" />
     <Content Include="Views\devices\Index.cshtml" />
     <Content Include="Views\Member\Personal.cshtml" />
-    <Content Include="Views\Home\Test.cshtml" />
-    <Content Include="Views\Azure\Index.cshtml" />
     <None Include="Web.Azure.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -615,9 +593,6 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Uploads\" />
-    <Folder Include="Views\Admin\" />
-    <Folder Include="Views\Image\" />
-    <Folder Include="Views\Payment\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />
@@ -661,8 +636,6 @@
     </Content>
     <Content Include="App_LocalResources\Custom.resx" />
     <Content Include="App_LocalResources\Custom.zh-TW.resx" />
-    <Content Include="Views\Products\App_LocalResources\ProductList.resx" />
-    <Content Include="Views\Products\App_LocalResources\ProductList.zh-TW.resx" />
     <Content Include="App_GlobalResources\Custom.resx">
       <Generator>GlobalResourceProxyGenerator</Generator>
       <LastGenOutput>Custom.Designer.cs</LastGenOutput>
